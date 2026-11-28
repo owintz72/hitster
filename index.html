@@ -222,6 +222,9 @@ button.mteam{cursor:pointer}
 .rtext h3{font-family:var(--f-display);font-size:1.02rem;margin:18px 0 4px}
 .rtext p,.rtext ul,.rtext ol{margin:0 0 6px;max-width:65ch}
 .rtext li{margin:3px 0}
+/* Spendenkarte am Spielende */
+.coffee{display:flex;flex-direction:column;gap:6px}
+.cofz{--accent:#a0682e;--deep:#7a4a1f;--deep-shadow:#5a3616}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 
@@ -230,7 +233,7 @@ button.mteam{cursor:pointer}
 <div class="wrap" id="app"></div>
 
 <script>
-const APP_VERSION="p1.14";
+const APP_VERSION="p1.15";
 const BUILTIN = [
 ["Ein Schiff wird kommen","Lale Andersen",1960],["Da sprach der alte Häuptling der Indianer","Gus Backus",1960],
 ["Stand by Me","Ben E. King",1961],["Twist and Shout","The Beatles",1963],["I Want to Hold Your Hand","The Beatles",1963],
@@ -900,6 +903,7 @@ function ytLink(s){
 /* ---------- Setup ---------- */
 /* ---------- Sprachen ---------- */
 const KEY_LANG="hz-lang-v1";
+const DONATE_URL="https://www.paypal.me/owintz72";
 let LANG=(()=>{try{const v=localStorage.getItem(KEY_LANG);if(["de","fr","pl"].includes(v))return v}catch(e){}return "de"})();
 const I18N={
 de:{
@@ -936,6 +940,7 @@ de:{
  tiebreak:"Stechen · ", round:"Runde {n}", turnOf:"{t} ist dran", songsN:"{n} Songs", menu:"Menü",
  viewOf:"Ansicht: Zeitstrahl von {t}", backTo:"zurück zu {t}", showTl:"Zeitstrahl von {t} zeigen",
  isTurn:"{t} · ist dran", viewOnly:"{t} · nur Ansicht", openIn:"{t} in {s} öffnen", openShort:"In {s} öffnen",
+ coffeeT:"Ein Kaffee für den DJ", coffeeAria:"Dem Entwickler einen Kaffee spendieren (PayPal)", coffeeHint:"Hat's Spaß gemacht? Die App ist kostenlos – über einen Kaffee freut sich der Entwickler.",
  deckEmpty:"Der Stapel ist leer.", gameEnd:"Spielende", draw:"Unentschieden", wins:"{t} gewinnt!", newGame:"Neues Spiel"
 },
 fr:{
@@ -972,6 +977,7 @@ fr:{
  tiebreak:"Départage · ", round:"Manche {n}", turnOf:"À {t} de jouer", songsN:"{n} chansons", menu:"Menu",
  viewOf:"Vue : frise de {t}", backTo:"retour à {t}", showTl:"Afficher la frise de {t}",
  isTurn:"{t} · à vous de jouer", viewOnly:"{t} · consultation", openIn:"Ouvrir {t} sur {s}", openShort:"Ouvrir sur {s}",
+ coffeeT:"Un café pour le DJ", coffeeAria:"Offrir un café au développeur (PayPal)", coffeeHint:"Ça vous a plu ? L'application est gratuite – un café fera plaisir au développeur.",
  deckEmpty:"La pioche est vide.", gameEnd:"Fin de partie", draw:"Égalité", wins:"{t} gagne !", newGame:"Nouvelle partie"
 },
 pl:{
@@ -1008,6 +1014,7 @@ pl:{
  tiebreak:"Dogrywka · ", round:"Runda {n}", turnOf:"Kolej: {t}", songsN:"{n} piosenek", menu:"Menu",
  viewOf:"Widok: oś czasu {t}", backTo:"wróć do {t}", showTl:"Pokaż oś czasu {t}",
  isTurn:"{t} · twoja kolej", viewOnly:"{t} · tylko podgląd", openIn:"Otwórz {t} w {s}", openShort:"Otwórz w {s}",
+ coffeeT:"Kawa dla DJ-a", coffeeAria:"Postaw autorowi kawę (PayPal)", coffeeHint:"Podobało się? Aplikacja jest darmowa – autor ucieszy się z kawy.",
  deckEmpty:"Talia jest pusta.", gameEnd:"Koniec gry", draw:"Remis", wins:"{t} wygrywa!", newGame:"Nowa gra"
 }};
 function t(k,v={}){let s=(I18N[LANG]&&I18N[LANG][k])??I18N.de[k]??k;for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s}
@@ -1561,8 +1568,15 @@ function renderWin(note=""){
     <div class="big" style="color:var(--accent,var(--ink))">${w<0?t("draw"):esc(t("wins",{t:S.teams[w].name}))}</div>
     <div style="font-family:var(--f-mono);font-size:1.3rem;font-weight:700">${S.teams.map(t=>t.cards.length).join(" : ")}</div>
   </section>
+  <section class="coffee">
+    <div class="timeline tlz cofz">
+      <div class="card haslink"><span class="yr">${new Date().getFullYear()}</span><div style="min-width:0"><div class="t">${t("coffeeT")} ☕</div><div class="a">Olivier</div></div>
+        <a class="clink" href="${DONATE_URL}" target="_blank" rel="noopener" aria-label="${t("coffeeAria")}" title="${t("coffeeAria")}">▶</a></div>
+    </div>
+    <p class="hint" style="margin:0">${t("coffeeHint")}</p>
+  </section>
   ${S.teams.map((t,i)=>`<section style="${teamVars(i)};display:flex;flex-direction:column;gap:8px"><h2 style="color:var(--accent)">${esc(t.name)}</h2>
-    ${sortedOf(t).map(c=>cardHTML(c)).join("")}</section>`).join("")}
+    <div class="timeline tlz">${sortedOf(t).map(c=>cardHTML(c,"",true)).join("")}</div></section>`).join("")}
   <button id="again" style="padding:16px">${t("newGame")}</button>`;
   document.getElementById("again").onclick=()=>{S.teams.forEach((t,i)=>setup.names[i]=t.name);S=null;save(KEY_GAME,null);renderSetup()};
 }
