@@ -208,6 +208,20 @@ button.mteam{cursor:pointer}
   background:#fff;border:2px solid var(--deep,var(--accent));color:var(--deep,var(--accent));font-size:.95rem;font-weight:700;text-decoration:none;padding-left:2px}
 .clink:hover{background:var(--deep,var(--accent));color:#fff}
 .duo .card.haslink{padding-right:44px}.duo .clink{width:32px;height:32px;right:6px;font-size:.8rem}
+/* Sprache und Regeln */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lsw button{background:transparent;color:var(--ink);border:0;border-radius:0;padding:6px 12px;font-size:.8rem;font-weight:700}
+.lsw button.on{background:var(--ink);color:var(--bg)}
+.rdlg{position:fixed;inset:0;z-index:50;background:rgba(10,8,16,.6);display:flex;justify-content:center;align-items:flex-start;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px));overflow-y:auto}
+.rbox{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:680px;width:100%;padding:16px 20px 24px}
+.rhead{display:flex;justify-content:flex-end;position:sticky;top:0}
+.rtext{line-height:1.55}
+.rtext h2{margin:0 0 6px}
+.rtext h3{font-family:var(--f-display);font-size:1.02rem;margin:18px 0 4px}
+.rtext p,.rtext ul,.rtext ol{margin:0 0 6px;max-width:65ch}
+.rtext li{margin:3px 0}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 
@@ -216,7 +230,7 @@ button.mteam{cursor:pointer}
 <div class="wrap" id="app"></div>
 
 <script>
-const APP_VERSION="p1.12";
+const APP_VERSION="p1.14";
 const BUILTIN = [
 ["Ein Schiff wird kommen","Lale Andersen",1960],["Da sprach der alte Häuptling der Indianer","Gus Backus",1960],
 ["Stand by Me","Ben E. King",1961],["Twist and Shout","The Beatles",1963],["I Want to Hold Your Hand","The Beatles",1963],
@@ -833,13 +847,20 @@ const DEUTSCH=(()=>{const seen=new Set(),out=[];
   const known=[...BUILTIN.filter(x=>DE_BASE_TITLES.has(x.t)),...DE_ADD,...STD_ADD.filter(x=>DE_STD_PICK.has(x.t+"|"+x.a))];
   for(const x of [...known,...DE_NEW]){const k=(x.t+"|"+x.a).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}}
   return out})();
+const FR_NEW=[["Y'a d'la joie", "Charles Trenet", 1938], ["Boum !", "Charles Trenet", 1938], ["Douce France", "Charles Trenet", 1947], ["Hymne à l'amour", "Édith Piaf", 1950], ["Padam, padam...", "Édith Piaf", 1951], ["Le Petit Bonheur", "Félix Leclerc", 1950], ["Le Gorille", "Georges Brassens", 1952], ["La Mauvaise Réputation", "Georges Brassens", 1952], ["Le Déserteur", "Boris Vian", 1954], ["Chanson pour l'Auvergnat", "Georges Brassens", 1955], ["Je t'appartiens", "Gilbert Bécaud", 1955], ["Bambino", "Dalida", 1956], ["Les Amants d'un jour", "Édith Piaf", 1956], ["Quand on n'a que l'amour", "Jacques Brel", 1956], ["Quand les hommes vivront d'amour", "Raymond Lévesque", 1956], ["La Foule", "Édith Piaf", 1957], ["Gondolier", "Dalida", 1957], ["Le Jour où la pluie viendra", "Gilbert Bécaud", 1957], ["Mon manège à moi", "Édith Piaf", 1958], ["Le Poinçonneur des Lilas", "Serge Gainsbourg", 1958], ["Milord", "Édith Piaf", 1959], ["La Valse à mille temps", "Jacques Brel", 1959], ["Scoubidou", "Sacha Distel", 1959], ["Les Enfants du Pirée", "Dalida", 1960], ["Itsi bitsi petit bikini", "Dalida", 1960], ["Souvenirs, souvenirs", "Johnny Hallyday", 1960], ["Je m'voyais déjà", "Charles Aznavour", 1960], ["Tu t'laisses aller", "Charles Aznavour", 1960], ["L'Eau à la bouche", "Serge Gainsbourg", 1960], ["Tom Pillibi", "Jacqueline Boyer", 1960], ["Retiens la nuit", "Johnny Hallyday", 1961], ["Et maintenant", "Gilbert Bécaud", 1961], ["Il faut savoir", "Charles Aznavour", 1961], ["Le Moribond", "Jacques Brel", 1961], ["Quand le film est triste", "Sylvie Vartan", 1961], ["Twist à Saint-Tropez", "Les Chats Sauvages", 1961], ["Santiano", "Hugues Aufray", 1961], ["Le Petit Bal perdu", "Bourvil", 1961], ["L'Idole des jeunes", "Johnny Hallyday", 1962], ["Belles! Belles! Belles!", "Claude François", 1962], ["Le Temps de l'amour", "Françoise Hardy", 1962], ["Les Comédiens", "Charles Aznavour", 1962], ["Le Plat Pays", "Jacques Brel", 1962], ["Le Lion est mort ce soir", "Henri Salvador", 1962], ["Da dou ron ron", "Johnny Hallyday", 1963], ["For me formidable", "Charles Aznavour", 1963], ["La Mamma", "Charles Aznavour", 1963], ["Mathilde", "Jacques Brel", 1963], ["L'École est finie", "Sheila", 1963], ["Si j'avais un marteau", "Claude François", 1963], ["La Madrague", "Brigitte Bardot", 1963], ["Elle était si jolie", "Alain Barrière", 1963], ["La Tendresse", "Bourvil", 1963], ["Nuit et brouillard", "Jean Ferrat", 1963], ["Les Vendanges de l'amour", "Marie Laforêt", 1963], ["Le Pénitencier", "Johnny Hallyday", 1964], ["Laisse tomber les filles", "France Gall", 1964], ["Sacré Charlemagne", "France Gall", 1964], ["Mon amie la rose", "Françoise Hardy", 1964], ["Hier encore", "Charles Aznavour", 1964], ["Amsterdam", "Jacques Brel", 1964], ["Les Copains d'abord", "Georges Brassens", 1964], ["La Montagne", "Jean Ferrat", 1964], ["Viens sur la montagne", "Marie Laforêt", 1964], ["Couleur café", "Serge Gainsbourg", 1964], ["Zorro est arrivé", "Henri Salvador", 1964], ["L'Amitié", "Françoise Hardy", 1965], ["Capri c'est fini", "Hervé Vilard", 1965], ["Göttingen", "Barbara", 1965], ["Chez Laurette", "Michel Delpech", 1965], ["Les Marionnettes", "Christophe", 1965], ["Mirza", "Nino Ferrer", 1965], ["Mon pays", "Gilles Vigneault", 1965], ["Noir c'est noir", "Johnny Hallyday", 1966], ["Les Sucettes", "France Gall", 1966], ["Bang Bang", "Sheila", 1966], ["La Poupée qui fait non", "Michel Polnareff", 1966], ["Love Me, Please Love Me", "Michel Polnareff", 1966], ["Les Neiges du Kilimandjaro", "Pascal Danel", 1966], ["Céline", "Hugues Aufray", 1966], ["Ces gens-là", "Jacques Brel", 1966], ["Les Cornichons", "Nino Ferrer", 1966], ["Et moi, et moi, et moi", "Jacques Dutronc", 1966], ["Les Élucubrations d'Antoine", "Antoine", 1966], ["Comme un garçon", "Sylvie Vartan", 1967], ["Harley Davidson", "Brigitte Bardot", 1967], ["L'important c'est la rose", "Gilbert Bécaud", 1967], ["L'Amour est bleu", "Vicky Leandros", 1967], ["Les Ricains", "Michel Sardou", 1967], ["Les Cactus", "Jacques Dutronc", 1967], ["Le Téléfon", "Nino Ferrer", 1967], ["Comment te dire adieu", "Françoise Hardy", 1968], ["La Maritza", "Sylvie Vartan", 1968], ["Irrésistiblement", "Sylvie Vartan", 1968], ["Initials B.B.", "Serge Gainsbourg", 1968], ["Le Bal des Laze", "Michel Polnareff", 1968], ["Siffler sur la colline", "Joe Dassin", 1968], ["Le Temps des fleurs", "Dalida", 1968], ["La Bicyclette", "Yves Montand", 1968], ["Lindberg", "Robert Charlebois & Louise Forestier", 1968], ["L'Opportuniste", "Jacques Dutronc", 1968], ["Le Métèque", "Georges Moustaki", 1969], ["Un jour, un enfant", "Frida Boccara", 1969], ["Les Petits Pains au chocolat", "Joe Dassin", 1969], ["Le Chemin de papa", "Joe Dassin", 1969], ["L'Aigle noir", "Barbara", 1970], ["L'Amérique", "Joe Dassin", 1970], ["Darla dirladada", "Dalida", 1970], ["Avec le temps", "Léo Ferré", 1970], ["Ordinaire", "Robert Charlebois", 1970], ["Laisse-moi t'aimer", "Mike Brant", 1970], ["Les Rois mages", "Sheila", 1971], ["Ce n'est rien", "Julien Clerc", 1971], ["Aimer à perdre la raison", "Jean Ferrat", 1971], ["L'Avventura", "Stone et Charden", 1971], ["Salut les amoureux", "Joe Dassin", 1972], ["Une belle histoire", "Michel Fugain", 1972], ["Fais comme l'oiseau", "Michel Fugain", 1972], ["Que Marianne était jolie", "Michel Delpech", 1972], ["Holidays", "Michel Polnareff", 1972], ["Comme ils disent", "Charles Aznavour", 1972], ["Les Plaisirs démodés", "Charles Aznavour", 1972], ["Le Lundi au soleil", "Claude François", 1972], ["San Francisco", "Maxime Le Forestier", 1972], ["Le Lac Majeur", "Mort Shuman", 1972], ["Qui saura", "Mike Brant", 1972], ["Il venait d'avoir 18 ans", "Dalida", 1973], ["Les Divorcés", "Michel Delpech", 1973], ["La Maladie d'amour", "Michel Sardou", 1973], ["Je suis malade", "Serge Lama", 1973], ["Les P'tites Femmes de Pigalle", "Serge Lama", 1973], ["Message personnel", "Françoise Hardy", 1973], ["Je suis venu te dire que je m'en vais", "Serge Gainsbourg", 1973], ["Les Mots bleus", "Christophe", 1974], ["Le Téléphone pleure", "Claude François", 1974], ["La Déclaration d'amour", "France Gall", 1974], ["J'ai dix ans", "Alain Souchon", 1974], ["Mon vieux", "Daniel Guichard", 1974], ["Vanina", "Dave", 1974], ["La Bonne du curé", "Annie Cordy", 1974], ["J'attendrai", "Dalida", 1975], ["Et si tu n'existais pas", "Joe Dassin", 1975], ["La Ballade des gens heureux", "Gérard Lenorman", 1975], ["Quand j'étais chanteur", "Michel Delpech", 1975], ["Super Nana", "Michel Jonasz", 1975], ["Seras-tu là ?", "Michel Berger", 1975], ["Le France", "Michel Sardou", 1975], ["Hexagone", "Renaud", 1975], ["J'ai encore rêvé d'elle", "Il était une fois", 1975], ["Du côté de chez Swann", "Dave", 1975], ["Gens du pays", "Gilles Vigneault", 1975], ["À toi", "Joe Dassin", 1976], ["Le Café des trois colombes", "Joe Dassin", 1976], ["Cette année-là", "Claude François", 1976], ["Mes emmerdes", "Charles Aznavour", 1976], ["Requiem pour un fou", "Johnny Hallyday", 1976], ["Gabrielle", "Johnny Hallyday", 1976], ["Sur la route de Memphis", "Eddy Mitchell", 1976], ["Pas de boogie woogie", "Eddy Mitchell", 1976], ["Je reviendrai à Montréal", "Robert Charlebois", 1976], ["Dans les yeux d'Émilie", "Joe Dassin", 1977], ["Magnolias for Ever", "Claude François", 1977], ["Salma Ya Salama", "Dalida", 1977], ["Lettre à France", "Michel Polnareff", 1977], ["Le Loir-et-Cher", "Michel Delpech", 1977], ["Musique", "France Gall", 1977], ["Si, maman si", "France Gall", 1977], ["Petite Marie", "Francis Cabrel", 1977], ["Laisse béton", "Renaud", 1977], ["Allô maman bobo", "Alain Souchon", 1977], ["La Java de Broadway", "Michel Sardou", 1977], ["La Dernière Séance", "Eddy Mitchell", 1977], ["Où sont les femmes ?", "Patrick Juvet", 1977], ["Big bisou", "Carlos", 1977], ["Hygiaphone", "Téléphone", 1977], ["En chantant", "Michel Sardou", 1978], ["Je vole", "Michel Sardou", 1978], ["SOS d'un terrien en détresse", "Daniel Balavoine", 1978], ["Ex-fan des sixties", "Jane Birkin", 1978], ["Le Blues du businessman", "Claude Dubois", 1978], ["Le Monde est stone", "Fabienne Thibeault", 1978], ["Il ne rentre pas ce soir", "Eddy Mitchell", 1978], ["Laissez-moi danser", "Dalida", 1979], ["Aux armes et cætera", "Serge Gainsbourg", 1979], ["La Bombe humaine", "Téléphone", 1979], ["Banana split", "Lio", 1979], ["Le Cœur grenadine", "Laurent Voulzy", 1979], ["Bécassine, c'est ma cousine", "Chantal Goya", 1979], ["Mon fils ma bataille", "Daniel Balavoine", 1980], ["Je ne suis pas un héros", "Daniel Balavoine", 1980], ["La Groupie du pianiste", "Michel Berger", 1980], ["Quelques mots d'amour", "Michel Berger", 1980], ["L'Encre de tes yeux", "Francis Cabrel", 1980], ["Marche à l'ombre", "Renaud", 1980], ["Couleur menthe à l'eau", "Eddy Mitchell", 1980], ["Si j'étais président", "Gérard Lenorman", 1980], ["Elle est d'ailleurs", "Pierre Bachelet", 1980], ["Amoureux solitaires", "Lio", 1980], ["Tata Yoyo", "Annie Cordy", 1980], ["Être une femme", "Michel Sardou", 1981], ["Il suffira d'un signe", "Jean-Jacques Goldman", 1981], ["Vertige de l'amour", "Alain Bashung", 1981], ["Il est libre Max", "Hervé Cristiani", 1981], ["Chacun fait (c'qui lui plaît)", "Chagrin d'amour", 1981], ["Ce n'était qu'un rêve", "Céline Dion", 1981], ["Comme toi", "Jean-Jacques Goldman", 1982], ["Femmes je vous aime", "Julien Clerc", 1982], ["D'amour ou d'amitié", "Céline Dion", 1982], ["Ça (c'est vraiment toi)", "Téléphone", 1982], ["Cendrillon", "Téléphone", 1982], ["Les Corons", "Pierre Bachelet", 1982], ["Vacances j'oublie tout", "Elegance", 1982], ["Chante", "Les Forbans", 1982], ["Femme que j'aime", "Jean-Luc Lahaye", 1982], ["Morgane de toi", "Renaud", 1983], ["Dès que le vent soufflera", "Renaud", 1983], ["Mourir sur scène", "Dalida", 1983], ["On va s'aimer", "Gilbert Montagné", 1983], ["Cargo", "Axel Bauer", 1983], ["Encore un matin", "Jean-Jacques Goldman", 1984], ["Envole-moi", "Jean-Jacques Goldman", 1984], ["Marcia Baïla", "Les Rita Mitsouko", 1984], ["New York avec toi", "Téléphone", 1984], ["Toute première fois", "Jeanne Mas", 1984], ["Débranche", "France Gall", 1984], ["Mélissa", "Julien Clerc", 1984], ["Une colombe", "Céline Dion", 1984], ["Lemon Incest", "Serge Gainsbourg & Charlotte Gainsbourg", 1984], ["Besoin de rien, envie de toi", "Peter et Sloane", 1984], ["C'est bon pour le moral", "La Compagnie Créole", 1984], ["Maman a tort", "Mylène Farmer", 1984], ["Je marche seul", "Jean-Jacques Goldman", 1985], ["Tous les cris les S.O.S.", "Daniel Balavoine", 1985], ["Sauver l'amour", "Daniel Balavoine", 1985], ["Encore et encore", "Francis Cabrel", 1985], ["Ville de lumière", "Gold", 1985], ["Capitaine abandonné", "Gold", 1985], ["Plus près des étoiles", "Gold", 1985], ["3e sexe", "Indochine", 1985], ["Canary Bay", "Indochine", 1985], ["Trois nuits par semaine", "Indochine", 1985], ["Tombé pour la France", "Étienne Daho", 1985], ["Johnny, Johnny", "Jeanne Mas", 1985], ["Quelque chose de Tennessee", "Johnny Hallyday", 1985], ["La Ballade de Jim", "Alain Souchon", 1985], ["Belle-Île-en-Mer, Marie-Galante", "Laurent Voulzy", 1985], ["La Boîte de jazz", "Michel Jonasz", 1985], ["Elle a les yeux revolver...", "Marc Lavoine", 1985], ["Le Bal masqué", "La Compagnie Créole", 1985], ["Miss Maggie", "Renaud", 1985], ["C'est comme ça", "Les Rita Mitsouko", 1986], ["Andy", "Les Rita Mitsouko", 1986], ["Les Histoires d'A.", "Les Rita Mitsouko", 1986], ["Pas toi", "Jean-Jacques Goldman", 1986], ["Il faudra leur dire", "Francis Cabrel", 1986], ["Épaule Tattoo", "Étienne Daho", 1986], ["Ouragan", "Stéphanie de Monaco", 1986], ["En rouge et noir", "Jeanne Mas", 1986], ["L'Amour à la plage", "Niagara", 1986], ["C'est la ouate", "Caroline Loeb", 1986], ["L'Envie", "Johnny Hallyday", 1986], ["Je te promets", "Johnny Hallyday", 1986], ["Musulmanes", "Michel Sardou", 1986], ["Les Bêtises", "Sabine Paturel", 1986], ["T'en va pas", "Elsa", 1986], ["Ça fait rire les oiseaux", "La Compagnie Créole", 1986], ["Là-bas", "Jean-Jacques Goldman & Sirima", 1987], ["Elle a fait un bébé toute seule", "Jean-Jacques Goldman", 1987], ["Évidemment", "France Gall", 1987], ["Babacar", "France Gall", 1987], ["Sans contrefaçon", "Mylène Farmer", 1987], ["Tristana", "Mylène Farmer", 1987], ["Viens boire un p'tit coup à la maison", "Licence IV", 1987], ["Puisque tu pars", "Jean-Jacques Goldman", 1988], ["Pourvu qu'elles soient douces", "Mylène Farmer", 1988], ["Ainsi soit je...", "Mylène Farmer", 1988], ["Mon mec à moi", "Patricia Kaas", 1988], ["Nuit de folie", "Début de Soirée", 1988], ["Voilà l'été", "Les Négresses Vertes", 1988], ["Marilyn & John", "Vanessa Paradis", 1988], ["Né quelque part", "Maxime Le Forestier", 1988], ["N'importe quoi", "Florent Pagny", 1988], ["Goodbye Marylou", "Michel Polnareff", 1989], ["Sarbacane", "Francis Cabrel", 1989], ["Casser la voix", "Patrick Bruel", 1989], ["Place des grands hommes", "Patrick Bruel", 1989], ["Pour toi Arménie", "Charles Aznavour", 1989], ["Aux sombres héros de l'amer", "Noir Désir", 1989], ["Voilà, c'est fini", "Jean-Louis Aubert", 1989], ["Hélène", "Roch Voisine", 1989], ["Je te survivrai", "Jean-Pierre François", 1989], ["Cœur de loup", "Philippe Lafontaine", 1989], ["Né en 17 à Leidenstadt", "Fredericks Goldman Jones", 1990], ["Le Paradis blanc", "Michel Berger", 1990], ["Fais-moi une place", "Julien Clerc", 1990], ["Tandem", "Vanessa Paradis", 1990], ["Bouge de là", "MC Solaar", 1990], ["Saga Africa", "Yannick Noah", 1991], ["Osez Joséphine", "Alain Bashung", 1991], ["Caroline", "MC Solaar", 1991], ["Le Lion est mort ce soir", "Pow Wow", 1992], ["L'Autre Finistère", "Les Innocents", 1992], ["Sensualité", "Axelle Red", 1993], ["Je danse le Mia", "IAM", 1993], ["Nouveau Western", "MC Solaar", 1994], ["La Corrida", "Francis Cabrel", 1994], ["Ma petite entreprise", "Alain Bashung", 1994], ["Zen", "Zazie", 1995], ["La Fièvre", "Suprême NTM", 1995], ["XXL", "Mylène Farmer", 1995], ["Je sais pas", "Céline Dion", 1995], ["Lucie", "Pascal Obispo", 1996], ["Aïcha", "Khaled", 1996], ["California", "Mylène Farmer", 1996], ["Dieu m'a donné la foi", "Ophélie Winter", 1996], ["Je t'aime", "Lara Fabian", 1996], ["Partir un jour", "2Be3", 1996], ["J't'emmène au vent", "Louise Attaque", 1997], ["Savoir aimer", "Florent Pagny", 1997], ["Petit frère", "IAM", 1997], ["Ma benz", "Suprême NTM", 1998], ["Le Temps des cathédrales", "Bruno Pelletier", 1998], ["S'il suffisait d'aimer", "Céline Dion", 1998], ["La nuit je mens", "Alain Bashung", 1998], ["Lambé an Dro", "Matmatah", 1998], ["La Tribu de Dana", "Manau", 1998], ["Tu m'oublieras", "Larusso", 1998], ["L'Hymne de nos campagnes", "Tryo", 1998], ["Vivre pour le meilleur", "Johnny Hallyday", 1999], ["Le Baiser", "Alain Souchon", 1999], ["Il y a trop de gens qui t'aiment", "Hélène Ségara", 1999], ["Je te rends ton amour", "Mylène Farmer", 1999], ["Tomber la chemise", "Zebda", 1999], ["Premier gaou", "Magic System", 1999], ["Seul", "Garou", 2000], ["Parle-moi", "Isabelle Boulay", 2000], ["À ma place", "Zazie & Axel Bauer", 2000], ["Jardin d'hiver", "Henri Salvador", 2000], ["Sous le vent", "Garou & Céline Dion", 2001], ["Près de moi", "Lorie", 2001], ["J'ai tout oublié", "Marc Lavoine & Cristina Marocco", 2001], ["J'ai demandé à la lune", "Indochine", 2002], ["Manhattan-Kaboul", "Renaud & Axelle Red", 2002], ["Marie", "Johnny Hallyday", 2002], ["J'attends l'amour", "Jenifer", 2002], ["Tu trouveras", "Natasha St-Pier & Pascal Obispo", 2002], ["En apesanteur", "Calogero", 2002], ["Fan", "Pascal Obispo", 2003], ["Ma liberté de penser", "Florent Pagny", 2003], ["J'en ai marre !", "Alizée", 2003], ["Parce qu'on vient de loin", "Corneille", 2003], ["Le Chemin", "Kyo & Sita", 2003], ["Dernière danse", "Kyo", 2003], ["DJ", "Diam's", 2003], ["Respire", "Mickey 3D", 2003], ["C'est quand le bonheur ?", "Cali", 2003], ["Hey oh", "Tragédie", 2003], ["Manu Chao", "Les Wampas", 2003], ["Face à la mer", "Calogero & Passi", 2004], ["Si seulement je pouvais lui manquer", "Calogero", 2004], ["Ma philosophie", "Amel Bent", 2004], ["Dégénérations", "Mes Aïeux", 2004], ["Caravane", "Raphaël", 2005], ["Le Dîner", "Bénabar", 2005], ["Ta douleur", "Camille", 2005], ["La Boulette", "Diam's", 2006], ["Confessions nocturnes", "Diam's & Vitaa", 2006], ["Saint-Denis", "Grand Corps Malade", 2006], ["Aux arbres citoyens", "Yannick Noah", 2006], ["Femme de couleur", "Shy'm", 2006], ["J'traîne des pieds", "Olivia Ruiz", 2006], ["On s'attache", "Christophe Maé", 2007], ["Il avait les mots", "Sheryfa Luna", 2007], ["Divine idylle", "Vanessa Paradis", 2007], ["J'aime plus Paris", "Thomas Dutronc", 2007], ["Les Voisines", "Renan Luce", 2007], ["Désolé", "Sexion d'Assaut", 2010], ["La terre est ronde", "Orelsan", 2011], ["Avant qu'elle parte", "Sexion d'Assaut", 2012], ["Bella", "Maître Gims", 2013], ["J'me tire", "Maître Gims", 2013], ["Tous les mêmes", "Stromae", 2013], ["On ira", "Zaz", 2013], ["Paris-Seychelles", "Julien Doré", 2013], ["Collège Boy", "Indochine", 2013], ["Ta fête", "Stromae", 2014], ["Tourner dans le vide", "Indila", 2014], ["Christine", "Christine and the Queens", 2014], ["Saint-Claude", "Christine and the Queens", 2014], ["Avenir", "Louane", 2014], ["Color Gitano", "Kendji Girac", 2014], ["Pas là", "Vianney", 2014], ["Sur ma route", "Black M", 2014], ["Cosmo", "Soprano", 2014], ["Sapés comme jamais", "Maître Gims", 2015], ["Jour 1", "Louane", 2015], ["Andalouse", "Kendji Girac", 2015], ["On écrit sur les murs", "Kids United", 2015], ["Il est où le bonheur", "Christophe Maé", 2016], ["Je m'en vais", "Vianney", 2016], ["Le Lac", "Julien Doré", 2016], ["En feu", "Soprano", 2016], ["Viens on s'aime", "Slimane", 2016], ["Un homme debout", "Claudio Capéo", 2016], ["J'ai cherché", "Amir", 2016], ["Tchikita", "Jul", 2016], ["Basique", "Orelsan", 2017], ["Dommage", "Bigflo & Oli", 2017], ["Copines", "Aya Nakamura", 2018], ["La Thune", "Angèle", 2018], ["Tout oublier", "Angèle feat. Roméo Elvis", 2018], ["La grenade", "Clara Luciani", 2018], ["Pookie", "Aya Nakamura", 2019], ["Au DD", "PNL", 2019], ["Reine", "Dadju", 2019], ["Santé", "Stromae", 2021], ["L'odeur de l'essence", "Orelsan", 2021], ["Le reste", "Clara Luciani", 2021], ["Bruxelles je t'aime", "Angèle", 2021], ["Et bam", "Mentissa", 2021], ["Le temps", "Tayc", 2021], ["L'enfer", "Stromae", 2022], ["La symphonie des éclairs", "Zaho de Sagazan", 2023], ["Popcorn salé", "Santa", 2024], ["Ceux qu'on était", "Pierre Garnier", 2024], ["Mon amour", "Slimane", 2024], ["Maman", "Louane", 2025]].map(([t,a,y])=>({t,a,y}));
+const PL_NEW=[["Chodź, pomaluj mój świat", "2 plus 1", 1972], ["Lubię wracać tam gdzie byłem", "Zbigniew Wodecki", 1983], ["Szparka sekretarka", "Maryla Rodowicz", 1976], ["Ale to już było", "Maryla Rodowicz", 1979], ["Kawałek podłogi", "Mr. Zoob", 1983], ["Krakowski spleen", "Maanam", 1984], ["Mała Lady Punk", "Lady Pank", 1983], ["Telefony", "Republika", 1982], ["Nie pytaj o Polskę", "Obywatel G.C.", 1988], ["Mydełko Fa", "Marek i Wacek", 1991], ["Sama", "Justyna Steczkowska", 1995], ["Chcę znać swój grzech", "Kasia Kowalska", 1996], ["Ale jestem", "Anna Maria Jopek", 1997], ["Kiler", "Elektryczne Gitary", 1997], ["Łatwopalni", "Maryla Rodowicz", 1997], ["Przytul mnie", "Sixteen", 1998], ["Przytul mnie mocno", "Mieczysław Szcześniak", 1999], ["Dumka na dwa serca", "Edyta Górniak & Mieczysław Szcześniak", 1999], ["Jestem Bogiem", "Paktofonika", 2000], ["Czerwone korale", "Brathanki", 2000], ["Keine Grenzen – Żadnych granic", "Ich Troje", 2003], ["Czarna dziewczyna", "Ivan i Delfin", 2005], ["Granda", "Brodka", 2010], ["Jestem", "Magdalena Tul", 2011], ["Małe rzeczy", "Sylwia Grzeszczak", 2011], ["Mam tę moc", "Katarzyna Łaska", 2013], ["Trofea", "Dawid Podsiadło", 2013], ["Najnowszy klip", "Dawid Podsiadło", 2018], ["Patointeligencja", "Mata", 2019], ["Bubbletea", "Quebonafide & Daria Zawiałow", 2019], ["Gaja", "Justyna Steczkowska", 2025], ["O! nie rób tyle hałasu", "Maanam", 1982], ["Paranoja jest goła", "Maanam", 1982], ["Kombinat", "Republika", 1982], ["Karmazynowa noc", "Izabela Trojanowska", 1982], ["Dorosłe dzieci", "Turbo", 1982], ["W domach z betonu nie ma wolnej miłości", "Martyna Jakubowicz", 1982], ["Autobiografia", "Perfect", 1982], ["Telefony", "Republika", 1982], ["Jolka, jolka pamiętasz", "Budka Suflera", 1982], ["Biała flaga", "Republika", 1983], ["Nie poganiaj mnie, bo tracę oddech", "Maanam", 1983], ["Nieme kino", "Perfect", 1983], ["Śmierć w bikini", "Republika", 1983], ["Kryzysowa narzeczona", "Lady Pank", 1983], ["Wyspa, drzewo, zamek", "Perfect", 1983], ["Kocham cię, kochanie moje", "Maanam", 1983], ["Mniej niż zero", "Lady Pank", 1983], ["Arktyka", "Republika", 1983], ["Moje Kilimandżaro", "Lady Pank", 1983], ["Obudź się", "Oddział Zamknięty", 1983], ["Wciąż bardziej obcy", "Lady Pank", 1983], ["Zamki na piasku", "Lady Pank", 1983], ["Nieustanne tango", "Republika", 1983], ["To tylko tango", "Maanam", 1984], ["Fabryka małp", "Lady Pank", 1984], ["Jezu, jak się cieszę", "Klaus Mitffoch", 1984], ["Obcy astronom", "Republika", 1984], ["Super para", "L-4", 1984], ["Jestem kobietą", "Maanam", 1984], ["A to ohyda", "Lady Pank", 1984], ["Stan gotowości", "Lombard", 1984], ["Skóra", "Aya RL", 1984], ["Poranna wiadomość", "Republika", 1984], ["To tylko pech", "Oddział Zamknięty", 1984], ["Cały mój zgiełk", "Budka Suflera", 1984], ["Psy pawłowa", "Republika", 1985], ["Sztuka latania", "Lady Pank", 1985], ["Dwa serca, dwa smutki", "Bajm", 1985], ["Tak długo czekam (ciało)", "Republika", 1985], ["Mam dość", "Lombard", 1985], ["Rysunkowa postać", "Lady Pank", 1985], ["Kryształowa", "Lombard", 1985], ["Unikaj zdjęć", "Aya RL", 1985], ["Zawsze ty (klatka)", "Republika", 1985], ["Rzeka miłości, morze radości, ocean szczęścia", "Tilt", 1986], ["Moja krew", "Republika", 1986], ["Do Ani", "Kult", 1986], ["Ulica miasta", "Aya RL", 1987], ["Krew Boga", "Kult", 1987], ["Paryż–Moskwa 17.15", "Obywatel G.C.", 1987], ["Hej, czy nie wiecie", "Kult", 1987], ["To co mam", "Lady Pank", 1987], ["Wieża radości, wieża samotności", "Sztywny Pal Azji", 1987], ["Zostawcie Titanica", "Lady Pank", 1988], ["Klub wesołego szampana", "Formacja Nieżywych Schabuff", 1988], ["O! Ela", "Chłopcy z Placu Broni", 1988], ["Tak… tak… to ja", "Obywatel G.C.", 1988], ["Jeszcze będzie przepięknie", "Tilt", 1989], ["Nie zmienię świata", "Sztywny Pal Azji", 1989], ["Wyspy (bliżej gwiazd)", "Ziyo", 1989], ["Na falochronie", "Emigranci", 1990], ["Warszawa", "T.Love", 1990], ["Generał Ferreira", "Kult", 1991], ["Nie zatrzymam się", "Ira", 1992], ["Jedwab", "Róże Europy", 1992], ["Aborygen", "Wilki", 1992], ["Moja i twoja nadzieja", "Hey & Edyta Bartosiewicz", 1993], ["Ostatni pocałunek", "De Mono", 1993], ["Wiara", "Ira", 1993], ["Wszystko to co mam", "Golden Life", 1993], ["Kocham cię '93", "Chłopcy z Placu Broni", 1993], ["Magiczne słowa", "Ziyo", 1993], ["Misie", "Hey", 1994], ["Zanim zrozumiesz", "Varius Manx", 1994], ["Sen", "Edyta Bartosiewicz", 1994], ["Ja sowa", "Hey", 1994], ["Zapatrzenie", "Maanam", 1994], ["Koziorożec", "Edyta Bartosiewicz", 1994], ["Róża (zdrada i wniebowstąpienie)", "Maanam", 1994], ["Piosenka księżycowa", "Varius Manx", 1994], ["Całkiem inny kraj", "Perfect", 1994], ["Jak rzecz", "Kasia Kowalska", 1995], ["Przestrzeń", "Big Day", 1995], ["Tatuaż", "Edyta Bartosiewicz", 1995], ["Zabij mnie", "Varius Manx", 1995], ["Dotyk", "Edyta Górniak", 1995], ["Pocałuj noc", "Varius Manx", 1995], ["Anioł", "Hey", 1995], ["Szał", "Edyta Bartosiewicz", 1995], ["Dziesięć przykazań", "Bajm", 1995], ["Dziewczyna szamana", "Justyna Steczkowska", 1995], ["A to co mam", "Kasia Kowalska", 1995], ["List", "Hey", 1995], ["Zegar", "Edyta Bartosiewicz", 1995], ["Niecierpliwi", "Robert Chojnacki", 1996], ["Ostatni", "Edyta Bartosiewicz", 1996], ["Fleciki", "Kayah", 1996], ["Grawitacja", "Justyna Steczkowska", 1996], ["Na sen", "Urszula", 1996], ["Niebo dla ciebie", "Urszula", 1996], ["I wszystko się może zdarzyć", "Anita Lipnicka", 1996], ["Piękna i rycerz", "Anita Lipnicka", 1996], ["Kiedy powiem sobie dość", "O.N.A.", 1997], ["Co ty tutaj robisz", "Elektryczne Gitary", 1997], ["12 groszy", "Kazik", 1997], ["Skłamałam", "Edyta Bartosiewicz", 1997], ["Chłopaki nie płaczą", "T.Love", 1997], ["Joszko Broda", "Anna Maria Jopek", 1998], ["Niepokonani", "Perfect", 1998], ["Panie Waldku, pan się nie boi", "Kult", 1998], ["Komu bije dzwon", "Kult", 1998], ["Co może przynieść nowy dzień", "Kasia Kowalska", 1998], ["Gdy nie ma dzieci", "Kult", 1998], ["Znowu pada deszcz", "Lady Pank", 1998], ["Anioł wie", "Urszula", 1998], ["Mamona", "Republika", 1998], ["Śpij kochanie śpij", "Kayah & Goran Bregović", 1999], ["4 pory", "Hey", 1999], ["Wspomnienie", "Michał Żebrowski & Anna Maria Jopek", 1999], ["My", "Myslovitz", 2000], ["Cztery pokoje", "Kazik & Edyta Bartosiewicz", 2000], ["Chłopcy", "Myslovitz", 2000], ["Szepty i łzy", "Anna Maria Jopek", 2000], ["Ja wiedziałem, że tak będzie", "Grzegorz Halama Oklasky", 2000], ["Mars napada", "Kazik", 2000], ["Gdybym wiedział to co wiem", "Kazik", 2000], ["Modlitwa o złoty deszcz", "Bajm", 2001], ["Być tak blisko", "Kasia Kowalska", 2001], ["Egoiści", "Agressiva 69 & Edyta Bartosiewicz", 2001], ["Malcziki", "Yugopolis & Kazik", 2001], ["Rzadko widuję cię z dziewczętami", "Yugopolis", 2001], ["50 tysięcy 881", "Andrzej Smolik & Artur Rojek", 2001], ["Upojenie", "Michał Żebrowski & Anna Maria Jopek", 2001], ["Cisza, ja i czas", "Hey", 2001], ["Śmierć na pięć", "Republika", 2002], ["Na dłoni", "Anna Maria Jopek", 2002], ["Czy te oczy mogą kłamać", "Raz, Dwa, Trzy", 2002], ["Niewinność", "Edyta Bartosiewicz", 2002], ["Oczy tej małej", "Raz, Dwa, Trzy", 2002], ["Sprzedawcy marzeń", "Myslovitz", 2002], ["Cudzoziemka w raju kobiet", "Hey", 2002], ["Tam, gdzie nie sięga wzrok", "Anna Maria Jopek & Pat Metheny", 2003], ["Trudno nie wierzyć w nic", "Raz, Dwa, Trzy", 2003], ["Bo tutaj jest jak jest", "Jan Borysewicz & Paweł Kukiz", 2003], ["Kochana", "Renata Przemyk & Kasia Nosowska", 2003], ["Kraków", "Marek Grechuta & Myslovitz", 2003], ["Kiedyś cię znajdę", "Reni Jusis", 2003], ["Uważaj na niego", "Püdelsi", 2003], ["Muka!", "Hey", 2003], ["Kraków, ocean wolnego czasu", "Maanam", 2004], ["Mru-mru", "Hey", 2004], ["Trudno tak", "Krzysztof Krawczyk & Edyta Bartosiewicz", 2004], ["Stacja Warszawa", "Lady Pank", 2004], ["To co dobre", "Kasia Kowalska", 2004], ["Do kołyski", "Dżem", 2004], ["Życie to surfing", "Myslovitz", 2004], ["Chomiczówka", "Sidney Polak", 2005], ["Prócz ciebie, nic", "Krzysztof Kiljański & Kayah", 2005], ["Rower", "Lech Janerka", 2005], ["Załoga G", "Hurt", 2005], ["Mimo wszystko", "Hey", 2005], ["Mieć czy być", "Myslovitz", 2006], ["Byłabym", "Hey", 2006], ["Nocnym pociągiem aż do końca świata", "Myslovitz", 2006], ["Bombonierka", "Basia Stępniak-Wilk & Grzegorz Turnau", 2006], ["W deszczu maleńkich żółtych kwiatów", "Myslovitz", 2007], ["Cisza i wiatr", "Artur Rojek", 2007], ["Piosenka starych kochanków", "Raz, Dwa, Trzy", 2007], ["Jesteśmy na wczasach", "Raz, Dwa, Trzy", 2007], ["W drodze", "Artur Rojek", 2008], ["Dobra konstelacja", "Lady Pank", 2008], ["Maszyna do świerkania", "Czesław Śpiewa", 2008], ["Hydropiekłowstąpienie", "Lao Che", 2008], ["Dziewczyny z podwórka, chłopaki z mojej ulicy", "Püdelsi", 2008], ["W spodniach czy w sukience", "Ania Dąbrowska", 2008], ["Leszek mi mówił", "Voo Voo", 2008], ["Szukałem cię wśród jabłek", "Grzegorz Tomczak & Iwona Loranc", 2009], ["Jestem jak motyl", "Andrzej Grabowski", 2009], ["Uciekaj moje serce", "Nosowska", 2009], ["Marysia", "Kult", 2009], ["Kto tam? kto jest w środku?", "Hey", 2009], ["Żyję w kraju", "Strachy na Lachy", 2010], ["Odjazd", "Renata Przemyk", 2010], ["Amnezja", "Kult", 2010], ["Przesilenie", "Muchy", 2010], ["Już", "Raz, Dwa, Trzy", 2010], ["Faza delta", "Hey", 2010], ["Na plażach Zanzibaru", "Grzegorz Turnau & Sebastian Karpiel-Bułecka", 2010], ["Kobiety jak te kwiaty", "Zbigniew Zamachowski & Grupa MoCarta", 2011], ["Partyzant", "Dżem", 2011], ["Boso", "Zakopower", 2011], ["Autystyczny", "Luxtorpeda", 2011], ["Ostatnia nocka", "Yugopolis & Maciej Maleńczuk", 2011], ["Los cebula i krokodyle łzy", "Coma", 2012], ["Wilki dwa", "Luxtorpeda", 2012], ["Zombi!", "Lao Che", 2012], ["Układ zamknięty", "Kult", 2013], ["Trójkąty i kwadraty", "Dawid Podsiadło", 2013], ["Nieznajomy", "Dawid Podsiadło", 2013], ["Ojciec", "Waglewski, Fisz, Emade", 2013], ["Beksa", "Artur Rojek", 2014], ["Syreny", "Artur Rojek", 2014], ["Elektryczny", "Męskie Granie Orkiestra", 2014], ["Fastrygi", "Mela Koteluk", 2014], ["Nie mam dla ciebie miłości", "Skubas", 2014], ["Żurawie origami", "Mela Koteluk", 2015], ["Wojenka", "Lao Che", 2015], ["Rzuć to wszystko co złe", "Zbigniew Wodecki & Mitch & Mitch", 2015], ["44 dni", "Luxtorpeda", 2015], ["Następna stacja", "Taco Hemingway", 2015], ["W dobrą stronę", "Dawid Podsiadło", 2015], ["Od dawna już wiem", "Kortez", 2015], ["Polska a b c i d", "Maria Peszek", 2016], ["Wataha", "Męskie Granie Orkiestra", 2016], ["Pastempomat", "Dawid Podsiadło", 2016], ["Madryt", "Kult", 2016], ["Mississippi w ogniu", "Organek", 2016], ["Wiosna", "Organek", 2017], ["Nieboskłon", "Męskie Granie Orkiestra", 2017], ["Tak daleko stąd, tak blisko", "Zbigniew Wodecki", 2017], ["Polsko", "Krzysztof Zalewski", 2017], ["Dobry moment", "Kortez", 2017], ["Jeszcze w zielone gramy", "Daria Zawiałow", 2018], ["Kapitan Polska", "Lao Che", 2018], ["Początek", "Męskie Granie Orkiestra", 2018], ["Wszystko czego dziś chcę", "Brodka & A_GIM", 2018], ["Stare drzewa", "Kortez", 2018], ["Nie ma fal", "Dawid Podsiadło", 2018], ["Kurier", "Krzysztof Zalewski", 2019], ["Szarówka", "Daria Zawiałow", 2019], ["Niemiłość", "Organek", 2019], ["Sobie i wam", "Męskie Granie Orkiestra", 2019], ["Hej hej!", "Daria Zawiałow", 2019], ["Wiśnia", "Kaśka Sochacka", 2020], ["Gdybym miała serce", "Daria Zawiałow", 2020], ["Twój ból jest lepszy niż mój", "Kazik", 2020]].map(([t,a,y])=>({t,a,y}));
+const dedupe=a=>{const seen=new Set(),out=[];for(const x of a){const k=(x.t+"|"+x.a).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}}return out};
+const FRANCAIS=dedupe([...FRS,...FR_ADD,...FR_NEW]);
+const POLSKI=(()=>{const n=x=>x.t.toLowerCase().replace(/[^a-ząćęłńóśźż0-9]/g,"")+"|"+x.a.toLowerCase().split(/[ ,&]/)[0];
+  const seen=new Set(),out=[];for(const x of [...PLS,...PL_ADD,...PL_NEW]){const k=n(x);if(!seen.has(k)){seen.add(k);out.push(x)}}return out})();
 const PACKS={
-  standard:{name:"Standard",songs:STANDARD,info:"ca. 70 % internationale und 30 % deutschsprachige Hits"},
-  europa:{name:"Frankreich · Polen · Deutschland",songs:EUROPA,info:"je ca. 30 % französisch, polnisch, deutsch, dazu 10 % internationale Hits"},
-  sued:{name:"Süden & Welt",songs:SUED,info:"italienisch, spanischsprachig, Weltmusik – ohne Englisch"},
-  deutsch:{name:"Deutsch",songs:DEUTSCH,info:"nur deutschsprachig gesungen: Schlager, NDW, Deutschrock, Pop, Rap, Liedermacher, auch Österreich und Schweiz"},
-  latino:{name:"Latino",songs:LATINO,info:"Salsa, Reggaeton, Latin-Pop, Bachata, Bossa Nova und Latin-Hits auf Englisch"},
-  exotisch:{name:"Exotisch",songs:EXO,info:"Japan, Korea, Asien, Indien, Afrika, Orient, Balkan, Osteuropa, Brasilien, Irland, Nordeuropa"}
+  standard:{name:"Standard",songs:STANDARD,info:""},
+  deutsch:{name:"Deutsch",songs:DEUTSCH,info:""},
+  francais:{name:"Français",songs:FRANCAIS,info:""},
+  polski:{name:"Polski",songs:POLSKI,info:""},
+  sued:{name:"Süden & Welt",songs:SUED,info:""},
+  latino:{name:"Latino",songs:LATINO,info:""},
+  exotisch:{name:"Exotisch",songs:EXO,info:""}
 };
 function packSongs(keys){const seen=new Set(),out=[];
   for(const k of keys){const p=PACKS[k];if(!p)continue;for(const x of p.songs){const id=(x.t+"|"+x.a).toLowerCase();if(!seen.has(id)){seen.add(id);out.push(x)}}}
@@ -857,6 +878,7 @@ let S=load(KEY_GAME,null);
 let setup=Object.assign({n:2,names:["Team 1","Team 2","Team 3","Team 4"],target:10,pack:"standard",mode:"sim",tokens:true,hitster:true,autoplay:true},load(KEY_SETUP,{}));
 if(!Array.isArray(setup.packs))setup.packs=[PACKS[setup.pack]?setup.pack:"standard"];
 setup.packs=setup.packs.filter(k=>PACKS[k]);
+if(!setup.packs.length)setup.packs=["standard"];
 const app=document.getElementById("app");
 
 const SERVICES={
@@ -876,80 +898,296 @@ function ytLink(s){
   return SERVICES[SVC].url(encodeURIComponent(s.a+" "+s.t));
 }
 /* ---------- Setup ---------- */
+/* ---------- Sprachen ---------- */
+const KEY_LANG="hz-lang-v1";
+let LANG=(()=>{try{const v=localStorage.getItem(KEY_LANG);if(["de","fr","pl"].includes(v))return v}catch(e){}return "de"})();
+const I18N={
+de:{
+ sub:"Musik-Quiz · 2–4 Teams · Version {v}",
+ intro:"Song hören und im eigenen Zeitstrahl nach Erscheinungsjahr einordnen. Wer zuerst die Zielzahl an Karten hat, gewinnt.",
+ lang:"Sprache", rulesBtn:"Spielregeln", close:"Schließen",
+ resumeFound:"Laufendes Spiel gefunden", resume:"Spiel fortsetzen",
+ teams:"Teams", nTeams:"Anzahl Teams", team:"Team {n}",
+ mode:"Spielmodus", modeSim:"Beide Teams raten gleichzeitig", modeTurn:"Teams raten abwechselnd",
+ turnOnly:"Bei 3 und 4 Teams wird abwechselnd geraten: {o}, dann wieder von vorn.",
+ target:"Karten zum Sieg",
+ rules:"Regeln", auto:"Automatisch weiterspielen", autoHint:"Nach „Weiter“ und nach „Überspringen“ startet der nächste Song von selbst.",
+ tokens:"Tokens", tokensHint:"Jedes Team startet mit 2 Tokens, höchstens 5. Titel + Interpret richtig genannt: +1 Token. Song überspringen: 1 Token. Karte ohne Raten kaufen: 3 Tokens.",
+ hit:"HITSTER! – Karte klauen", hitHint:"Bevor aufgelöst wird, darf jedes andere Team einen Token auf eine andere Lücke setzen. Liegt das aktive Team falsch und das andere richtig, wandert die Karte zu ihm. Sonst ist der Token weg.", needTok:" Braucht die Token-Regel.",
+ tokOnlyTurn:"Tokens und HITSTER! gibt es nur, wenn abwechselnd geraten wird.",
+ songs:"Songs", packs:"Songpakete", selAll:"Alle auswählen", deselAll:"Alle abwählen",
+ selected:"Ausgewählt: {n} Songs (doppelte nur einmal) · {a}–{b}", selNone:"Bitte mindestens ein Paket auswählen.",
+ svc:"Streaming-Dienst", svcHint:"Abgespielt wird die 30-Sekunden-Vorschau von iTunes, ersatzweise von Deezer. Dieser Dienst öffnet den Song, wenn keine Vorschau läuft.",
+ conn:"Verbindung", connHint:"Prüft, ob dieses Gerät die Song-Vorschauen erreicht.", connBtn:"Verbindung testen", testing:"Teste …", hits:"Treffer", direct:"direkt", script:"Skript",
+ start:"Neues Spiel starten", version:"Version {v}",
+ errNoPack:"Bitte mindestens ein Songpaket auswählen.", errFew:"Zu wenige Songs ({n}). Für {t} Karten bei {k} Teams mindestens {m} Songs nötig.",
+ play:"▶ Abspielen", pause:"⏸ Pause", retry:"↻ Erneut versuchen", restart:"Von vorn abspielen",
+ loading:"Vorschau wird geladen …", neterr:"Keine Vorschau erreichbar ({e}). Song über {s} abspielen oder erneut versuchen.",
+ nopv:"Keine Vorschau gefunden – nächster Song wird gesucht …", playing:"Läuft · {a} / {b}", paused:"Pausiert · {a}", ready:"Bereit · ca. 30 Sekunden",
+ tapPlay:"Zum Abspielen auf ▶ tippen.", cantPlay:"Abspielen nicht möglich. {s} nutzen.",
+ before:"vor {y}", after:"nach {y}", here:"✓ hier", tokHere:"Token hierhin: {l}", unch:"HITSTER von {t} entfernen",
+ bought:"{t} hat die Karte für 3 Tokens gekauft.", okKeep:"richtig – Karte bleibt", wrongGone:"falsch – Karte ist weg",
+ steal:"HITSTER! {t} klaut die Karte.", lostTok:"{t} verliert den HITSTER-Token.", earned:"+1 Token für {t} vergeben.",
+ earnBtn:"✓ Titel + Interpret richtig genannt (+1 Token)", maxed:" – Maximum erreicht", right:"richtig", wrong:"falsch",
+ tapGap:"{t}: Lücke im Zeitstrahl antippen", cancel:"Abbrechen", hitFor:"HITSTER für {t}", joker:"Joker",
+ skipTok:"⏭ Überspringen · 1", buy:"Kaufen · 3", otherSong:"Anderer Song",
+ reveal:"Auflösen", chooseGap:"{t}: Lücke wählen", bothChoose:"Beide Teams wählen eine Lücke",
+ nextTeam:"Weiter: {t} ist dran", nextSong:"Nächster Song",
+ tiebreak:"Stechen · ", round:"Runde {n}", turnOf:"{t} ist dran", songsN:"{n} Songs", menu:"Menü",
+ viewOf:"Ansicht: Zeitstrahl von {t}", backTo:"zurück zu {t}", showTl:"Zeitstrahl von {t} zeigen",
+ isTurn:"{t} · ist dran", viewOnly:"{t} · nur Ansicht", openIn:"{t} in {s} öffnen", openShort:"In {s} öffnen",
+ deckEmpty:"Der Stapel ist leer.", gameEnd:"Spielende", draw:"Unentschieden", wins:"{t} gewinnt!", newGame:"Neues Spiel"
+},
+fr:{
+ sub:"Quiz musical · 2–4 équipes · Version {v}",
+ intro:"Écoutez la chanson et placez-la sur votre frise selon son année de sortie. La première équipe qui atteint le nombre de cartes visé gagne.",
+ lang:"Langue", rulesBtn:"Règles du jeu", close:"Fermer",
+ resumeFound:"Partie en cours trouvée", resume:"Reprendre la partie",
+ teams:"Équipes", nTeams:"Nombre d'équipes", team:"Équipe {n}",
+ mode:"Mode de jeu", modeSim:"Les deux équipes jouent en même temps", modeTurn:"Les équipes jouent à tour de rôle",
+ turnOnly:"À 3 ou 4 équipes, on joue à tour de rôle : {o}, puis on recommence.",
+ target:"Cartes pour gagner",
+ rules:"Règles", auto:"Lecture automatique", autoHint:"Après « Suivant » et après « Passer », la chanson suivante démarre toute seule.",
+ tokens:"Jetons", tokensHint:"Chaque équipe commence avec 2 jetons, 5 au maximum. Titre + artiste trouvés : +1 jeton. Passer une chanson : 1 jeton. Acheter une carte sans deviner : 3 jetons.",
+ hit:"HITSTER ! – Voler une carte", hitHint:"Avant la révélation, chaque autre équipe peut poser un jeton sur un autre emplacement. Si l'équipe active se trompe et que l'autre a raison, la carte lui revient. Sinon, le jeton est perdu.", needTok:" Nécessite la règle des jetons.",
+ tokOnlyTurn:"Les jetons et HITSTER ! ne sont disponibles qu'en jouant à tour de rôle.",
+ songs:"Chansons", packs:"Playlists", selAll:"Tout sélectionner", deselAll:"Tout désélectionner",
+ selected:"Sélection : {n} chansons (doublons comptés une fois) · {a}–{b}", selNone:"Veuillez choisir au moins une playlist.",
+ svc:"Service de streaming", svcHint:"L'extrait de 30 secondes vient d'iTunes, sinon de Deezer. Ce service ouvre la chanson si aucun extrait n'est disponible.",
+ conn:"Connexion", connHint:"Vérifie si cet appareil accède aux extraits.", connBtn:"Tester la connexion", testing:"Test en cours …", hits:"résultats", direct:"direct", script:"script",
+ start:"Nouvelle partie", version:"Version {v}",
+ errNoPack:"Veuillez choisir au moins une playlist.", errFew:"Pas assez de chansons ({n}). Pour {t} cartes avec {k} équipes, il en faut au moins {m}.",
+ play:"▶ Écouter", pause:"⏸ Pause", retry:"↻ Réessayer", restart:"Reprendre au début",
+ loading:"Chargement de l'extrait …", neterr:"Aucun extrait accessible ({e}). Écoutez la chanson sur {s} ou réessayez.",
+ nopv:"Pas d'extrait trouvé – recherche de la chanson suivante …", playing:"Lecture · {a} / {b}", paused:"En pause · {a}", ready:"Prêt · env. 30 secondes",
+ tapPlay:"Touchez ▶ pour écouter.", cantPlay:"Lecture impossible. Utilisez {s}.",
+ before:"avant {y}", after:"après {y}", here:"✓ ici", tokHere:"Jeton ici : {l}", unch:"Retirer le HITSTER de {t}",
+ bought:"{t} a acheté la carte pour 3 jetons.", okKeep:"juste – la carte reste", wrongGone:"faux – la carte est perdue",
+ steal:"HITSTER ! {t} vole la carte.", lostTok:"{t} perd son jeton HITSTER.", earned:"+1 jeton pour {t}.",
+ earnBtn:"✓ Titre + artiste trouvés (+1 jeton)", maxed:" – maximum atteint", right:"juste", wrong:"faux",
+ tapGap:"{t} : touchez un emplacement sur la frise", cancel:"Annuler", hitFor:"HITSTER pour {t}", joker:"Joker",
+ skipTok:"⏭ Passer · 1", buy:"Acheter · 3", otherSong:"Autre chanson",
+ reveal:"Révéler", chooseGap:"{t} : choisir un emplacement", bothChoose:"Les deux équipes choisissent un emplacement",
+ nextTeam:"Suivant : à {t} de jouer", nextSong:"Chanson suivante",
+ tiebreak:"Départage · ", round:"Manche {n}", turnOf:"À {t} de jouer", songsN:"{n} chansons", menu:"Menu",
+ viewOf:"Vue : frise de {t}", backTo:"retour à {t}", showTl:"Afficher la frise de {t}",
+ isTurn:"{t} · à vous de jouer", viewOnly:"{t} · consultation", openIn:"Ouvrir {t} sur {s}", openShort:"Ouvrir sur {s}",
+ deckEmpty:"La pioche est vide.", gameEnd:"Fin de partie", draw:"Égalité", wins:"{t} gagne !", newGame:"Nouvelle partie"
+},
+pl:{
+ sub:"Quiz muzyczny · 2–4 drużyny · Wersja {v}",
+ intro:"Posłuchaj piosenki i umieść ją na swojej osi czasu według roku wydania. Wygrywa drużyna, która pierwsza zbierze wymaganą liczbę kart.",
+ lang:"Język", rulesBtn:"Zasady gry", close:"Zamknij",
+ resumeFound:"Znaleziono rozpoczętą grę", resume:"Kontynuuj grę",
+ teams:"Drużyny", nTeams:"Liczba drużyn", team:"Drużyna {n}",
+ mode:"Tryb gry", modeSim:"Obie drużyny zgadują jednocześnie", modeTurn:"Drużyny zgadują na zmianę",
+ turnOnly:"Przy 3 i 4 drużynach gra się na zmianę: {o}, potem od nowa.",
+ target:"Karty do wygranej",
+ rules:"Zasady", auto:"Automatyczne odtwarzanie", autoHint:"Po „Dalej” i po „Pomiń” następna piosenka startuje sama.",
+ tokens:"Żetony", tokensHint:"Każda drużyna zaczyna z 2 żetonami, maksymalnie 5. Poprawny tytuł + wykonawca: +1 żeton. Pominięcie piosenki: 1 żeton. Kupno karty bez zgadywania: 3 żetony.",
+ hit:"HITSTER! – Kradzież karty", hitHint:"Przed odkryciem każda inna drużyna może położyć żeton na innym miejscu. Jeśli aktywna drużyna się myli, a druga ma rację, karta przechodzi do niej. W przeciwnym razie żeton przepada.", needTok:" Wymaga zasady żetonów.",
+ tokOnlyTurn:"Żetony i HITSTER! są dostępne tylko przy grze na zmianę.",
+ songs:"Piosenki", packs:"Playlisty", selAll:"Zaznacz wszystkie", deselAll:"Odznacz wszystkie",
+ selected:"Wybrano: {n} piosenek (duplikaty liczone raz) · {a}–{b}", selNone:"Wybierz co najmniej jedną playlistę.",
+ svc:"Serwis streamingowy", svcHint:"Odtwarzany jest 30-sekundowy fragment z iTunes, a w razie potrzeby z Deezera. Ten serwis otwiera piosenkę, gdy fragment jest niedostępny.",
+ conn:"Połączenie", connHint:"Sprawdza, czy to urządzenie ma dostęp do fragmentów piosenek.", connBtn:"Testuj połączenie", testing:"Testowanie …", hits:"wyników", direct:"bezpośrednio", script:"skrypt",
+ start:"Nowa gra", version:"Wersja {v}",
+ errNoPack:"Wybierz co najmniej jedną playlistę.", errFew:"Za mało piosenek ({n}). Dla {t} kart i {k} drużyn potrzeba co najmniej {m}.",
+ play:"▶ Odtwórz", pause:"⏸ Pauza", retry:"↻ Spróbuj ponownie", restart:"Od początku",
+ loading:"Ładowanie fragmentu …", neterr:"Brak dostępu do fragmentu ({e}). Odtwórz piosenkę w {s} albo spróbuj ponownie.",
+ nopv:"Nie znaleziono fragmentu – szukam następnej piosenki …", playing:"Odtwarzanie · {a} / {b}", paused:"Pauza · {a}", ready:"Gotowe · ok. 30 sekund",
+ tapPlay:"Dotknij ▶, aby odtworzyć.", cantPlay:"Nie można odtworzyć. Użyj {s}.",
+ before:"przed {y}", after:"po {y}", here:"✓ tutaj", tokHere:"Żeton tutaj: {l}", unch:"Usuń HITSTER drużyny {t}",
+ bought:"{t} kupuje kartę za 3 żetony.", okKeep:"dobrze – karta zostaje", wrongGone:"źle – karta przepada",
+ steal:"HITSTER! {t} kradnie kartę.", lostTok:"{t} traci żeton HITSTER.", earned:"+1 żeton dla {t}.",
+ earnBtn:"✓ Tytuł + wykonawca odgadnięte (+1 żeton)", maxed:" – osiągnięto maksimum", right:"dobrze", wrong:"źle",
+ tapGap:"{t}: dotknij miejsca na osi czasu", cancel:"Anuluj", hitFor:"HITSTER dla {t}", joker:"Joker",
+ skipTok:"⏭ Pomiń · 1", buy:"Kup · 3", otherSong:"Inna piosenka",
+ reveal:"Odkryj", chooseGap:"{t}: wybierz miejsce", bothChoose:"Obie drużyny wybierają miejsce",
+ nextTeam:"Dalej: kolej {t}", nextSong:"Następna piosenka",
+ tiebreak:"Dogrywka · ", round:"Runda {n}", turnOf:"Kolej: {t}", songsN:"{n} piosenek", menu:"Menu",
+ viewOf:"Widok: oś czasu {t}", backTo:"wróć do {t}", showTl:"Pokaż oś czasu {t}",
+ isTurn:"{t} · twoja kolej", viewOnly:"{t} · tylko podgląd", openIn:"Otwórz {t} w {s}", openShort:"Otwórz w {s}",
+ deckEmpty:"Talia jest pusta.", gameEnd:"Koniec gry", draw:"Remis", wins:"{t} wygrywa!", newGame:"Nowa gra"
+}};
+function t(k,v={}){let s=(I18N[LANG]&&I18N[LANG][k])??I18N.de[k]??k;for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s}
+
+const PACK_TXT={
+ standard:{de:["Standard","ca. 70 % internationale und 30 % deutschsprachige Hits"],fr:["Standard","env. 70 % de tubes internationaux et 30 % en allemand"],pl:["Standard","ok. 70% światowych hitów i 30% po niemiecku"]},
+ sued:{de:["Süden & Welt","italienisch, spanischsprachig, Weltmusik – ohne Englisch"],fr:["Sud & Monde","italien, hispanophone, musiques du monde – sans anglais"],pl:["Południe i świat","włoskie, hiszpańskojęzyczne, muzyka świata – bez angielskiego"]},
+ deutsch:{de:["Deutsch","nur deutschsprachig gesungen: Schlager, NDW, Deutschrock, Pop, Rap, Liedermacher, auch Österreich und Schweiz"],fr:["Allemand","uniquement chanté en allemand : schlager, NDW, rock, pop, rap, chanson, aussi Autriche et Suisse"],pl:["Niemiecki","tylko po niemiecku: schlager, NDW, rock, pop, rap, piosenka autorska, także Austria i Szwajcaria"]},
+ francais:{de:["Französisch","nur französisch gesungen: Chanson, Variété, Pop, Rock, Rap – Frankreich, Belgien, Québec, Schweiz"],fr:["Français","uniquement chanté en français : chanson, variété, pop, rock, rap – France, Belgique, Québec, Suisse"],pl:["Francuski","tylko po francusku: chanson, variété, pop, rock, rap – Francja, Belgia, Quebec, Szwajcaria"]},
+ polski:{de:["Polnisch","polnische Hits von den 60ern bis heute, darunter viele Nr.-1-Hits der Trójka-Hitliste"],fr:["Polonais","tubes polonais des années 60 à aujourd'hui, dont de nombreux n° 1 du hit-parade de Trójka"],pl:["Polski","polskie przeboje od lat 60. do dziś, w tym wiele numerów jeden Listy Przebojów Trójki"]},
+ latino:{de:["Latino","Salsa, Reggaeton, Latin-Pop, Bachata, Bossa Nova und Latin-Hits auf Englisch"],fr:["Latino","salsa, reggaeton, pop latine, bachata, bossa nova et tubes latinos en anglais"],pl:["Latino","salsa, reggaeton, latin pop, bachata, bossa nova i latynoskie hity po angielsku"]},
+ exotisch:{de:["Exotisch","Japan, Korea, Asien, Indien, Afrika, Orient, Balkan, Osteuropa, Brasilien, Irland, Nordeuropa"],fr:["Exotique","Japon, Corée, Asie, Inde, Afrique, Orient, Balkans, Europe de l'Est, Brésil, Irlande, Europe du Nord"],pl:["Egzotyka","Japonia, Korea, Azja, Indie, Afryka, Orient, Bałkany, Europa Wschodnia, Brazylia, Irlandia, Północ Europy"]}
+};
+const packName=k=>(PACK_TXT[k]&&PACK_TXT[k][LANG]||[PACKS[k].name])[0];
+const packInfo=k=>(PACK_TXT[k]&&PACK_TXT[k][LANG]||[0,PACKS[k].info])[1];
+
+const RULES={
+de:`<h2>Spielregeln</h2>
+<p class="muted">Angelehnt an die offiziellen HITSTER-Regeln, angepasst an diese App. Hit-Zeitstrahl ist ein privates Nachbau-Spiel und kein offizielles HITSTER-Produkt.</p>
+<h3>Ziel</h3><p>Als erstes Team die eingestellte Zahl an Karten (Standard 10) richtig im eigenen Zeitstrahl liegen haben.</p>
+<h3>Vorbereitung</h3><p>Teams, Spielmodus, Karten zum Sieg und Songpakete wählen. Jedes Team bekommt eine offene Startkarte.</p>
+<h3>Ablauf eines Zuges</h3><ol>
+<li><b>Hören:</b> ▶ Abspielen – die 30-Sekunden-Vorschau läuft, Titel und Jahr bleiben verdeckt.</li>
+<li><b>Einordnen:</b> eine Lücke im eigenen Zeitstrahl antippen: davor, danach oder dazwischen. Das genaue Jahr muss man nicht kennen.</li>
+<li><b>Auflösen:</b> Liegt die Karte richtig, bleibt sie. Liegt sie falsch, ist sie weg. Gleiches Jahr wie eine Nachbarkarte zählt als richtig.</li></ol>
+<h3>Spielmodi</h3><ul><li><b>Gleichzeitig</b> (nur 2 Teams): Beide Teams ordnen denselben Song ein. Wer richtig liegt, bekommt die Karte.</li>
+<li><b>Abwechselnd</b> (2–4 Teams): Ein Song pro Team, Reihenfolge Team 1, 2, 3, 4. Über die Spielstand-Kacheln lassen sich die anderen Zeitstrahlen ansehen.</li></ul>
+<h3>Tokens (nur abwechselnd)</h3><ul><li>Jedes Team startet mit 2 Tokens, höchstens 5.</li>
+<li><b>+1 Token:</b> Titel und Interpret richtig genannt – nach dem Auflösen den Knopf antippen. Ehrensache.</li>
+<li><b>Überspringen:</b> 1 Token, es kommt ein anderer Song.</li>
+<li><b>Kaufen:</b> 3 Tokens, die Karte wandert ohne Raten an die richtige Stelle. Vor dem Hören entscheiden.</li></ul>
+<h3>HITSTER! – Karte klauen</h3><ul><li>Hat das aktive Team seine Lücke gewählt, dürfen die anderen Teams je einen Token auf eine <i>andere</i> Lücke im Zeitstrahl des aktiven Teams setzen.</li>
+<li>Liegt das aktive Team richtig, behält es die Karte. Alle gesetzten Tokens sind weg.</li>
+<li>Liegt es falsch, bekommt das Team mit der richtigen Lücke die Karte und seinen Token zurück. Die übrigen Tokens sind weg.</li></ul>
+<h3>Spielende</h3><p>Ausgewertet wird am Ende jeder Runde, wenn alle Teams gleich oft dran waren. Wer dann allein vorn liegt und die Zielzahl erreicht hat, gewinnt. Bei Gleichstand an der Spitze folgt ein Stechen. Ist der Stapel leer, gewinnt das Team mit den meisten Karten.</p>
+<h3>Das Jahr auf der Karte</h3><p>Gemeint ist das Jahr, in dem der Interpret den Song zuerst veröffentlicht hat – nicht das Jahr eines Remasters oder Covers. Bei einzelnen Songs ist eine Abweichung um ein Jahr möglich.</p>
+<h3>Für Fortgeschrittene (Hausregeln)</h3><p>Diese Stufen aus dem Original vereinbart ihr mündlich, die App ändert dafür nichts. Jedes Team kann eine eigene Stufe spielen.</p>
+<ul><li><b>Pro:</b> Die Karte gibt es nur, wenn zusätzlich Interpret und Titel richtig genannt werden. Start mit 5 Tokens, keine neuen.</li>
+<li><b>Expert:</b> Zusätzlich muss das genaue Jahr stimmen. Start mit 3 Tokens, keine neuen.</li>
+<li><b>Kooperativ:</b> Alle spielen als ein Team an einem gemeinsamen Zeitstrahl.</li></ul>`,
+fr:`<h2>Règles du jeu</h2>
+<p class="muted">Inspirées des règles officielles de HITSTER et adaptées à cette application. Hit-Zeitstrahl est un jeu privé, pas un produit officiel HITSTER.</p>
+<h3>But du jeu</h3><p>Être la première équipe à avoir le nombre de cartes visé (10 par défaut) correctement placées sur sa frise.</p>
+<h3>Préparation</h3><p>Choisissez les équipes, le mode de jeu, le nombre de cartes pour gagner et les playlists. Chaque équipe reçoit une carte de départ visible.</p>
+<h3>Déroulement d'un tour</h3><ol>
+<li><b>Écouter :</b> ▶ Écouter – l'extrait de 30 secondes est joué, le titre et l'année restent cachés.</li>
+<li><b>Placer :</b> touchez un emplacement sur votre frise : avant, après ou entre deux cartes. Inutile de connaître l'année exacte.</li>
+<li><b>Révéler :</b> si la carte est bien placée, elle reste. Sinon, elle est perdue. La même année qu'une carte voisine compte comme juste.</li></ol>
+<h3>Modes de jeu</h3><ul><li><b>En même temps</b> (2 équipes seulement) : les deux équipes placent la même chanson. Chaque équipe qui a raison garde la carte.</li>
+<li><b>À tour de rôle</b> (2 à 4 équipes) : une chanson par équipe, dans l'ordre équipe 1, 2, 3, 4. Touchez les tuiles du score pour voir les autres frises.</li></ul>
+<h3>Jetons (à tour de rôle uniquement)</h3><ul><li>Chaque équipe commence avec 2 jetons, 5 au maximum.</li>
+<li><b>+1 jeton :</b> titre et artiste trouvés – touchez le bouton après la révélation. Question d'honneur.</li>
+<li><b>Passer :</b> 1 jeton, une autre chanson est jouée.</li>
+<li><b>Acheter :</b> 3 jetons, la carte se place toute seule au bon endroit. À décider avant d'écouter.</li></ul>
+<h3>HITSTER ! – Voler une carte</h3><ul><li>Dès que l'équipe active a choisi son emplacement, chaque autre équipe peut poser un jeton sur un <i>autre</i> emplacement de la frise de l'équipe active.</li>
+<li>Si l'équipe active a raison, elle garde la carte. Tous les jetons posés sont perdus.</li>
+<li>Si elle se trompe, l'équipe qui a choisi le bon emplacement gagne la carte et récupère son jeton. Les autres jetons sont perdus.</li></ul>
+<h3>Fin de partie</h3><p>Le score est vérifié à la fin de chaque manche, quand toutes les équipes ont joué autant de fois. L'équipe seule en tête qui a atteint l'objectif gagne. En cas d'égalité en tête, on joue un départage. Si la pioche est vide, l'équipe avec le plus de cartes gagne.</p>
+<h3>L'année sur la carte</h3><p>C'est l'année de la première sortie de la chanson par cet artiste – pas celle d'un remaster ou d'une reprise. Pour quelques chansons, un écart d'un an est possible.</p>
+<h3>Pour les experts (règles maison)</h3><p>Ces niveaux de la version originale se décident à l'oral, l'application ne change rien. Chaque équipe peut jouer à son propre niveau.</p>
+<ul><li><b>Pro :</b> la carte n'est gagnée que si l'artiste et le titre sont aussi trouvés. 5 jetons au départ, pas de nouveaux jetons.</li>
+<li><b>Expert :</b> il faut en plus l'année exacte. 3 jetons au départ, pas de nouveaux jetons.</li>
+<li><b>Coopératif :</b> tout le monde joue ensemble sur une seule frise.</li></ul>`,
+pl:`<h2>Zasady gry</h2>
+<p class="muted">Na podstawie oficjalnych zasad HITSTER, dostosowane do tej aplikacji. Hit-Zeitstrahl to prywatna gra, a nie oficjalny produkt HITSTER.</p>
+<h3>Cel gry</h3><p>Jako pierwsza drużyna mieć na swojej osi czasu poprawnie ułożoną wymaganą liczbę kart (domyślnie 10).</p>
+<h3>Przygotowanie</h3><p>Wybierzcie drużyny, tryb gry, liczbę kart do wygranej i playlisty. Każda drużyna dostaje odkrytą kartę startową.</p>
+<h3>Przebieg tury</h3><ol>
+<li><b>Słuchaj:</b> ▶ Odtwórz – leci 30-sekundowy fragment, tytuł i rok pozostają ukryte.</li>
+<li><b>Ułóż:</b> dotknij miejsca na swojej osi czasu: przed, po albo pomiędzy kartami. Dokładnego roku nie trzeba znać.</li>
+<li><b>Odkryj:</b> jeśli karta leży dobrze, zostaje. Jeśli źle – przepada. Ten sam rok co sąsiednia karta liczy się jako dobrze.</li></ol>
+<h3>Tryby gry</h3><ul><li><b>Jednocześnie</b> (tylko 2 drużyny): obie drużyny układają tę samą piosenkę. Każda, która ma rację, dostaje kartę.</li>
+<li><b>Na zmianę</b> (2–4 drużyny): jedna piosenka na drużynę, w kolejności 1, 2, 3, 4. Dotknij kafelka z wynikiem, aby zobaczyć inne osie czasu.</li></ul>
+<h3>Żetony (tylko na zmianę)</h3><ul><li>Każda drużyna zaczyna z 2 żetonami, maksymalnie 5.</li>
+<li><b>+1 żeton:</b> poprawny tytuł i wykonawca – po odkryciu dotknij przycisku. Kwestia honoru.</li>
+<li><b>Pomiń:</b> 1 żeton, gra inna piosenka.</li>
+<li><b>Kup:</b> 3 żetony, karta sama trafia na właściwe miejsce. Zdecyduj przed słuchaniem.</li></ul>
+<h3>HITSTER! – Kradzież karty</h3><ul><li>Gdy aktywna drużyna wybierze miejsce, każda inna drużyna może położyć żeton na <i>innym</i> miejscu osi czasu aktywnej drużyny.</li>
+<li>Jeśli aktywna drużyna ma rację, zatrzymuje kartę. Wszystkie położone żetony przepadają.</li>
+<li>Jeśli się myli, drużyna z właściwym miejscem dostaje kartę i odzyskuje żeton. Pozostałe żetony przepadają.</li></ul>
+<h3>Koniec gry</h3><p>Wynik sprawdzany jest na końcu każdej rundy, gdy wszystkie drużyny grały tyle samo razy. Wygrywa drużyna, która sama prowadzi i osiągnęła cel. Przy remisie na prowadzeniu jest dogrywka. Gdy talia się skończy, wygrywa drużyna z największą liczbą kart.</p>
+<h3>Rok na karcie</h3><p>Chodzi o rok pierwszego wydania piosenki przez tego wykonawcę – nie o rok remasteru czy coveru. Przy niektórych piosenkach możliwa jest różnica jednego roku.</p>
+<h3>Dla zaawansowanych (zasady domowe)</h3><p>Te poziomy z oryginału ustalacie ustnie, aplikacja niczego nie zmienia. Każda drużyna może grać na własnym poziomie.</p>
+<ul><li><b>Pro:</b> kartę dostaje się tylko, gdy dodatkowo padnie poprawny wykonawca i tytuł. Start z 5 żetonami, bez nowych.</li>
+<li><b>Expert:</b> dodatkowo trzeba podać dokładny rok. Start z 3 żetonami, bez nowych.</li>
+<li><b>Kooperacja:</b> wszyscy grają razem na jednej wspólnej osi czasu.</li></ul>`
+};
+function showRules(){
+  let d=document.getElementById("rulesdlg");
+  if(!d){d=document.createElement("div");d.id="rulesdlg";d.className="rdlg";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");document.body.appendChild(d)}
+  d.innerHTML=`<div class="rbox"><div class="rhead"><button class="small ghost" id="rclose">✕ ${t("close")}</button></div><div class="rtext">${RULES[LANG]||RULES.de}</div></div>`;
+  d.hidden=false;
+  const c=()=>{d.hidden=true};
+  document.getElementById("rclose").onclick=c; d.onclick=e=>{if(e.target===d)c()};
+  document.getElementById("rclose").focus();
+}
+
+function teamName(i){const n=setup.names[i];return (!n||/^(Team|Équipe|Drużyna) \d$/.test(n))?t("team",{n:i+1}):n}
 function renderSetup(msg=""){
   const N=setup.n, turnOnly=N>2, mode=turnOnly?"turn":setup.mode;
+  document.documentElement.lang=LANG;
+  const order=Array.from({length:N},(_,i)=>i+1).join(", ");
   app.innerHTML=`
-  <header style="display:flex;flex-direction:column;gap:6px">
-    <span class="label">Musik-Quiz · 2–4 Teams · Version ${APP_VERSION}</span>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <div class="topbar">
+      <span class="label">${t("sub",{v:APP_VERSION})}</span>
+      <div class="lsw" role="group" aria-label="${t("lang")}">${[["de","DE"],["fr","FR"],["pl","PL"]].map(([k,l])=>`<button class="${LANG===k?"on":""}" data-lang="${k}" aria-pressed="${LANG===k}">${l}</button>`).join("")}</div>
+    </div>
     <h1>Hit-Zeitstrahl</h1>
-    <p class="muted" style="margin:0">Song hören und im eigenen Zeitstrahl nach Erscheinungsjahr einordnen. Wer zuerst die Zielzahl an Karten hat, gewinnt.</p>
+    <p class="muted" style="margin:0">${t("intro")}</p>
+    <button class="small ghost" id="rulesbtn" style="align-self:flex-start">📖 ${t("rulesBtn")}</button>
   </header>
-  ${S&&S.winner==null&&S.teams?`<div class="panel"><div><strong>Laufendes Spiel gefunden</strong><div class="muted">${S.teams.map(t=>esc(t.name)+" "+t.cards.length).join(" · ")}</div></div>
-    <button id="resume">Spiel fortsetzen</button></div>`:""}
+  ${S&&S.winner==null&&S.teams?`<div class="panel"><div><strong>${t("resumeFound")}</strong><div class="muted">${S.teams.map(x=>esc(x.name)+" "+x.cards.length).join(" · ")}</div></div>
+    <button id="resume">${t("resume")}</button></div>`:""}
   <section class="panel">
-    <h2>Teams</h2>
-    <label class="field">Anzahl Teams
+    <h2>${t("teams")}</h2>
+    <label class="field">${t("nTeams")}
       <select id="nteams">${[2,3,4].map(n=>`<option ${n===N?"selected":""}>${n}</option>`).join("")}</select>
     </label>
-    <div class="row">${Array.from({length:N},(_,i)=>`<label class="field" style="${teamVars(i)}"><span style="color:var(--accent)">Team ${i+1}</span><input type="text" id="tn${i}" value="${esc(setup.names[i])}" maxlength="24"></label>`).join("")}</div>
-    <label class="field">Spielmodus
+    <div class="row">${Array.from({length:N},(_,i)=>`<label class="field" style="${teamVars(i)}"><span style="color:var(--accent)">${t("team",{n:i+1})}</span><input type="text" id="tn${i}" value="${esc(teamName(i))}" maxlength="24"></label>`).join("")}</div>
+    <label class="field">${t("mode")}
       <select id="mode" ${turnOnly?"disabled":""}>
-        <option value="sim" ${mode==="sim"?"selected":""}>Beide Teams raten gleichzeitig</option>
-        <option value="turn" ${mode==="turn"?"selected":""}>Teams raten abwechselnd</option>
+        <option value="sim" ${mode==="sim"?"selected":""}>${t("modeSim")}</option>
+        <option value="turn" ${mode==="turn"?"selected":""}>${t("modeTurn")}</option>
       </select>
     </label>
-    ${turnOnly?`<p class="hint" style="margin:0">Bei 3 und 4 Teams wird abwechselnd geraten: Team 1, 2${N>3?", 3, 4":", 3"}, dann wieder von vorn.</p>`:""}
-    <label class="field">Karten zum Sieg
+    ${turnOnly?`<p class="hint" style="margin:0">${t("turnOnly",{o:order})}</p>`:""}
+    <label class="field">${t("target")}
       <select id="target">${[5,8,10,12,15].map(n=>`<option ${n==setup.target?"selected":""}>${n}</option>`).join("")}</select>
     </label>
   </section>
   <section class="panel">
-    <h2>Regeln</h2>
-    <label class="check"><input type="checkbox" id="rauto" ${setup.autoplay!==false?"checked":""}> Automatisch weiterspielen</label>
-    <p class="hint" style="margin:0 0 0 30px">Nach „Weiter“ und nach „Überspringen“ startet der nächste Song von selbst.</p>
+    <h2>${t("rules")}</h2>
+    <label class="check"><input type="checkbox" id="rauto" ${setup.autoplay!==false?"checked":""}> ${t("auto")}</label>
+    <p class="hint" style="margin:0 0 0 30px">${t("autoHint")}</p>
     ${mode==="turn"?`
-    <label class="check"><input type="checkbox" id="rtok" ${setup.tokens?"checked":""}> Tokens</label>
-    <p class="hint" style="margin:0 0 0 30px">Jedes Team startet mit 2 Tokens, höchstens 5. Titel + Interpret richtig genannt: +1 Token. Song überspringen: 1 Token. Karte ohne Raten kaufen: 3 Tokens.</p>
-    <label class="check"><input type="checkbox" id="rhit" ${setup.hitster&&setup.tokens?"checked":""} ${setup.tokens?"":"disabled"}> HITSTER! – Karte klauen</label>
-    <p class="hint" style="margin:0 0 0 30px">Bevor aufgelöst wird, darf jedes andere Team einen Token auf eine andere Lücke setzen. Liegt das aktive Team falsch und das andere richtig, wandert die Karte zu ihm. Sonst ist der Token weg.${setup.tokens?"":" Braucht die Token-Regel."}</p>`
-    :`<p class="hint" style="margin:0">Tokens und HITSTER! gibt es nur, wenn abwechselnd geraten wird.</p>`}
+    <label class="check"><input type="checkbox" id="rtok" ${setup.tokens?"checked":""}> ${t("tokens")}</label>
+    <p class="hint" style="margin:0 0 0 30px">${t("tokensHint")}</p>
+    <label class="check"><input type="checkbox" id="rhit" ${setup.hitster&&setup.tokens?"checked":""} ${setup.tokens?"":"disabled"}> ${t("hit")}</label>
+    <p class="hint" style="margin:0 0 0 30px">${t("hitHint")}${setup.tokens?"":t("needTok")}</p>`
+    :`<p class="hint" style="margin:0">${t("tokOnlyTurn")}</p>`}
   </section>
   <section class="panel">
-    <h2>Songs</h2>
-    <div class="phead"><span class="flabel">Songpakete</span>
-      <button class="small ghost" id="pall">${setup.packs.length===Object.keys(PACKS).length?"Alle abwählen":"Alle auswählen"}</button></div>
+    <h2>${t("songs")}</h2>
+    <div class="phead"><span class="flabel">${t("packs")}</span>
+      <button class="small ghost" id="pall">${setup.packs.length===Object.keys(PACKS).length?t("deselAll"):t("selAll")}</button></div>
     <div class="plist">${Object.entries(PACKS).map(([k,p])=>`<label class="pitem ${setup.packs.includes(k)?"on":""}">
       <input type="checkbox" class="pchk" id="pk_${k}" value="${k}" ${setup.packs.includes(k)?"checked":""}>
-      <span class="pbody"><span class="pname">${p.name} <span class="pcount">${p.songs.length}</span></span><span class="pinfo">${p.info}</span></span></label>`).join("")}</div>
-    <p class="hint" style="margin:0">${(()=>{const sel=packSongs(setup.packs);return sel.length?`Ausgewählt: ${sel.length} Songs (doppelte nur einmal) · ${Math.min(...sel.map(s=>s.y))}–${Math.max(...sel.map(s=>s.y))}`:"Bitte mindestens ein Paket auswählen."})()}</p>
-    <label class="field">Streaming-Dienst
+      <span class="pbody"><span class="pname">${packName(k)} <span class="pcount">${p.songs.length}</span></span><span class="pinfo">${packInfo(k)}</span></span></label>`).join("")}</div>
+    <p class="hint" style="margin:0">${(()=>{const sel=packSongs(setup.packs);return sel.length?t("selected",{n:sel.length,a:Math.min(...sel.map(s=>s.y)),b:Math.max(...sel.map(s=>s.y))}):t("selNone")})()}</p>
+    <label class="field">${t("svc")}
       <select id="svc">${Object.entries(SERVICES).map(([k,v])=>`<option value="${k}" ${SVC===k?"selected":""}>${v.name}</option>`).join("")}</select>
     </label>
-    <p class="hint" style="margin:0">Abgespielt wird die 30-Sekunden-Vorschau von iTunes, ersatzweise von Deezer. Dieser Dienst öffnet den Song, wenn keine Vorschau läuft.</p>
+    <p class="hint" style="margin:0">${t("svcHint")}</p>
   </section>
   ${msg?`<div class="hint" role="status">${msg}</div>`:""}
   <section class="panel">
-    <h2>Verbindung</h2>
-    <p class="hint" style="margin:0">Prüft, ob dieses Gerät die Song-Vorschauen erreicht.</p>
-    <button class="small ghost" id="ctest">Verbindung testen</button>
+    <h2>${t("conn")}</h2>
+    <p class="hint" style="margin:0">${t("connHint")}</p>
+    <button class="small ghost" id="ctest">${t("connBtn")}</button>
     <div class="hint" id="cres" role="status" style="white-space:pre-line"></div>
   </section>
-  <button id="start" style="padding:16px">Neues Spiel starten</button>
-  <p class="hint" style="margin:0;text-align:center">Version ${APP_VERSION}</p>`;
+  <button id="start" style="padding:16px">${t("start")}</button>
+  <p class="hint" style="margin:0;text-align:center">${t("version",{v:APP_VERSION})}</p>`;
   const g=id=>document.getElementById(id);
   const sync=()=>{
     SVC=g("svc").value;try{localStorage.setItem(KEY_SVC,SVC)}catch(e){}
     setup.packs=[...document.querySelectorAll(".pchk")].filter(x=>x.checked).map(x=>x.value); setup.target=+g("target").value;
-    for(let i=0;i<setup.n;i++){const el=g("tn"+i);if(el)setup.names[i]=el.value.trim()||("Team "+(i+1))}
+    for(let i=0;i<setup.n;i++){const el=g("tn"+i);if(el)setup.names[i]=el.value.trim()||t("team",{n:i+1})}
     if(!g("mode").disabled)setup.mode=g("mode").value;
     if(g("rtok"))setup.tokens=g("rtok").checked;
     if(g("rhit"))setup.hitster=g("rhit").checked;
     if(g("rauto"))setup.autoplay=g("rauto").checked;
     save(KEY_SETUP,setup);
   };
+  document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{sync();LANG=b.dataset.lang;try{localStorage.setItem(KEY_LANG,LANG)}catch(e){}renderSetup()});
+  g("rulesbtn").onclick=showRules;
   g("start").onclick=()=>{sync();startGame()};
-  g("ctest").onclick=async e=>{e.target.disabled=true;g("cres").textContent="Teste …";
-    const r=await connTest();g("cres").textContent=r.join("\n")+"\nVersion "+APP_VERSION+" · "+navigator.userAgent.replace(/^Mozilla\/5\.0 /,"").slice(0,90);e.target.disabled=false};
+  g("ctest").onclick=async e=>{e.target.disabled=true;g("cres").textContent=t("testing");
+    const r=await connTest();g("cres").textContent=r.join("\n")+"\n"+t("version",{v:APP_VERSION})+" · "+navigator.userAgent.replace(/^Mozilla\/5\.0 /,"").slice(0,90);e.target.disabled=false};
   document.querySelectorAll(".pchk").forEach(el=>el.onchange=()=>{sync();renderSetup()});
   g("pall").onclick=()=>{const all=Object.keys(PACKS);setup.packs=setup.packs.length===all.length?[]:all;document.querySelectorAll(".pchk").forEach(x=>x.checked=setup.packs.includes(x.value));sync();renderSetup()};
   ["nteams","mode","rtok"].forEach(id=>{const el=g(id);if(el)el.onchange=()=>{if(id==="nteams")setup.n=+el.value;sync();renderSetup()}});
@@ -960,14 +1198,14 @@ function renderSetup(msg=""){
 function startGame(){
   autoNext=false;
   const N=setup.n, mode=N>2?"turn":setup.mode;
-  if(!setup.packs.length){renderSetup("Bitte mindestens ein Songpaket auswählen.");return}
+  if(!setup.packs.length){renderSetup(t("errNoPack"));return}
   const pool=packSongs(setup.packs).filter(x=>!NOPREV.has(keyOf(x)));
   const need=setup.target*N+10;
-  if(pool.length<need){renderSetup(`Zu wenige Songs (${pool.length}). Für ${setup.target} Karten bei ${N} Teams mindestens ${need} Songs nötig.`);return}
+  if(pool.length<need){renderSetup(t("errFew",{n:pool.length,t:setup.target,k:N,m:need}));return}
   const deck=shuffle(pool.map(s=>({...s})));
   const tok=mode==="turn"&&setup.tokens, hit=tok&&setup.hitster;
   S={n:N,mode,rules:{tok,hit},
-     teams:Array.from({length:N},(_,i)=>({name:setup.names[i]||("Team "+(i+1)),cards:[deck.pop()],tok:tok?2:0})),
+     teams:Array.from({length:N},(_,i)=>({name:teamName(i),cards:[deck.pop()],tok:tok?2:0})),
      target:setup.target,deck,current:deck.pop(),phase:"guess",round:1,tiebreak:false,winner:null,
      active:0,view:0,slots:Array(N).fill(null),ok:Array(N).fill(null),ch:{},chPick:null,res:null};
   save(KEY_GAME,S);renderGame();
@@ -1049,10 +1287,11 @@ async function findPreview(s){
 }
 /* Verbindungstest fürs Menü */
 async function connTest(){
+  const tt=k=>window.t(k);
   const out=[], t=(n,ok,d)=>out.push((ok?"✓ ":"✗ ")+n+(d?" ("+d+")":""));
-  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);const r=await fetch(IT+"nena&limit=1",{signal:c.signal});clearTimeout(tm);t("iTunes direkt",r.ok,"HTTP "+r.status)}catch(e){t("iTunes direkt",false,e.name||e.message)}
-  try{const d=await jsonp(IT+"nena&limit=1");t("iTunes Skript",true,(d.resultCount??"?")+" Treffer")}catch(e){t("iTunes Skript",false,e.message)}
-  try{const d=await jsonp(DZ+"nena");t("Deezer",true,((d.data||[]).length)+" Treffer")}catch(e){t("Deezer",false,e.message)}
+  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);const r=await fetch(IT+"nena&limit=1",{signal:c.signal});clearTimeout(tm);t("iTunes "+tt("direct"),r.ok,"HTTP "+r.status)}catch(e){t("iTunes "+tt("direct"),false,e.name||e.message)}
+  try{const d=await jsonp(IT+"nena&limit=1");t("iTunes "+tt("script"),true,(d.resultCount??"?")+" "+tt("hits"))}catch(e){t("iTunes "+tt("script"),false,e.message)}
+  try{const d=await jsonp(DZ+"nena");t("Deezer",true,((d.data||[]).length)+" "+tt("hits"))}catch(e){t("Deezer",false,e.message)}
   return out;
 }
 const fmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
@@ -1060,17 +1299,17 @@ function updatePlayerUI(){
   const play=$("play"); if(!play||!S||!S.current)return;
   const k=keyOf(S.current), u=pcache[k], ready=!!u&&loadedKey===k&&!!audio.src;
   play.disabled=!ready; $("restart").disabled=!ready;
-  play.textContent=audio.paused?"▶ Abspielen":"⏸ Pause";
+  play.textContent=audio.paused?t("play"):t("pause");
   const sb=$("svcbtn"); if(sb) sb.hidden=!(pcache.__neterr===k&&!(k in pcache));
   $("disc").classList.toggle("spin",!audio.paused);
   let msg;
   const neterr=pcache.__neterr===k&&!(k in pcache);
-  if(neterr){play.disabled=false;play.textContent="↻ Erneut versuchen"}
-  if(!(k in pcache)) msg=neterr?"Keine Vorschau erreichbar ("+lastErr+"). Song über "+svcName()+" abspielen oder erneut versuchen.":"Vorschau wird geladen …";
-  else if(!u) msg="Keine Vorschau gefunden – nächster Song wird gesucht …";
-  else if(!audio.paused) msg="Läuft · "+fmt(audio.currentTime)+" / "+fmt(audio.duration||30);
-  else if(audio.currentTime>0&&!audio.ended) msg="Pausiert · "+fmt(audio.currentTime);
-  else msg="Bereit · ca. 30 Sekunden";
+  if(neterr){play.disabled=false;play.textContent=t("retry")}
+  if(!(k in pcache)) msg=neterr?t("neterr",{e:lastErr,s:svcName()}):t("loading");
+  else if(!u) msg=t("nopv");
+  else if(!audio.paused) msg=t("playing",{a:fmt(audio.currentTime),b:fmt(audio.duration||30)});
+  else if(audio.currentTime>0&&!audio.ended) msg=t("paused",{a:fmt(audio.currentTime)});
+  else msg=t("ready");
   $("pstatus").textContent=msg;
 }
 ["play","pause","timeupdate","ended","loadeddata"].forEach(e=>audio.addEventListener(e,updatePlayerUI));
@@ -1085,14 +1324,14 @@ function setupPlayer(){
         S.current=S.deck.pop(); S.skipped=(S.skipped||0)+1; loadedKey=null; save(KEY_GAME,S); renderGame(); return;
       }
       if(loadedKey===k&&u){audio.src=u;audio.load();
-        if(autoNext){autoNext=false;audio.play().catch(()=>{const ps=$("pstatus");if(ps)ps.textContent="Zum Abspielen auf ▶ tippen."})}}
+        if(autoNext){autoNext=false;audio.play().catch(()=>{const ps=$("pstatus");if(ps)ps.textContent=t("tapPlay")})}}
       if(u===undefined)autoNext=false;
       updatePlayerUI();
       const nx=S.deck[S.deck.length-1]; if(nx)findPreview(nx);   // nächsten Song vorladen
     });
   }
   $("play").onclick=()=>{if(pcache.__neterr===keyOf(S.current)&&!(keyOf(S.current) in pcache)){delete pcache.__neterr;itunesDown=deezerDown=false;loadedKey=null;setupPlayer();return}
-    if(audio.paused){if(audio.ended)audio.currentTime=0;audio.play().catch(()=>{$("pstatus").textContent="Abspielen nicht möglich. "+svcName()+" nutzen.";const sb=$("svcbtn");if(sb)sb.hidden=false})}else audio.pause()};
+    if(audio.paused){if(audio.ended)audio.currentTime=0;audio.play().catch(()=>{$("pstatus").textContent=t("cantPlay",{s:svcName()});const sb=$("svcbtn");if(sb)sb.hidden=false})}else audio.pause()};
   $("restart").onclick=()=>{audio.currentTime=0;audio.play().catch(()=>{})};
   updatePlayerUI();
 }
@@ -1108,7 +1347,7 @@ function armAuto(){
 /* ---------- Spiel ---------- */
 const TEAMC=["a","b","c","d"];
 function teamVars(i){const c=TEAMC[i%4];return `--accent:var(--${c});--accent-soft:var(--${c}-soft);--deep:var(--${c}-deep);--deep-shadow:var(--${c}-shadow)`}
-function cardHTML(c,extra="",link=false){return `<div class="card ${extra} ${link?"haslink":""}"><span class="yr">${c.y}</span><div style="min-width:0"><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>${link?`<a class="clink" href="${esc(ytLink(c))}" target="_blank" rel="noopener" aria-label="${esc(c.t)} in ${esc(svcName())} öffnen" title="In ${esc(svcName())} öffnen">▶</a>`:""}</div>`}
+function cardHTML(c,extra="",link=false){return `<div class="card ${extra} ${link?"haslink":""}"><span class="yr">${c.y}</span><div style="min-width:0"><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>${link?`<a class="clink" href="${esc(ytLink(c))}" target="_blank" rel="noopener" aria-label="${esc(t("openIn",{t:c.t,s:svcName()}))}" title="${esc(t("openShort",{s:svcName()}))}">▶</a>`:""}</div>`}
 const sortedOf=t=>[...t.cards].sort((x,y)=>x.y-y.y);
 const slotOk=(team,k,y)=>{const s=sortedOf(team),l=k>0?s[k-1].y:-Infinity,r=k<s.length?s[k].y:Infinity;return l<=y&&y<=r};
 const MAXTOK=5;
@@ -1122,7 +1361,7 @@ function checkRoundEnd(){
   if(lead.length===1)S.pendingWin=lead[0]; else S.tiebreak=true;
 }
 
-function slotLabel(sorted,i){return i===0?"vor "+sorted[0].y:i===sorted.length?"nach "+sorted[i-1].y:`${sorted[i-1].y}–${sorted[i].y}`}
+function slotLabel(sorted,i){return i===0?t("before",{y:sorted[0].y}):i===sorted.length?t("after",{y:sorted[i-1].y}):`${sorted[i-1].y}–${sorted[i].y}`}
 
 function timelineHTML(ti){
   const turn=S.mode==="turn", sorted=sortedOf(S.teams[ti]);
@@ -1134,11 +1373,11 @@ function timelineHTML(ti){
     for(let i=0;i<=sorted.length;i++){
       const lbl=slotLabel(sorted,i);
       if(chAt[i]!=null){const t=chAt[i];
-        h+=`<button class="slot chip" data-unch="${t}" style="${teamVars(t)}" aria-label="HITSTER von ${esc(S.teams[t].name)} entfernen">HITSTER! ${esc(S.teams[t].name)} ✕</button>`;
+        h+=`<button class="slot chip" data-unch="${t}" style="${teamVars(t)}" aria-label="${esc(window.t("unch",{t:S.teams[t].name}))}">HITSTER! ${esc(S.teams[t].name)} ✕</button>`;
       } else if(turn&&S.chPick!=null){
-        h+=`<button class="slot pick" data-ch="${i}" ${sel===i?"disabled":""} style="${teamVars(S.chPick)}">${sel===i?"✓ "+esc(S.teams[ti].name):"Token hierhin: "+lbl}</button>`;
+        h+=`<button class="slot pick" data-ch="${i}" ${sel===i?"disabled":""} style="${teamVars(S.chPick)}">${sel===i?"✓ "+esc(S.teams[ti].name):t("tokHere",{l:lbl})}</button>`;
       } else {
-        h+=`<button class="slot ${sel===i?"sel":""}" data-team="${ti}" data-slot="${i}" aria-pressed="${sel===i}">${sel===i?"✓ hier":"+ "+lbl}</button>`;
+        h+=`<button class="slot ${sel===i?"sel":""}" data-team="${ti}" data-slot="${i}" aria-pressed="${sel===i}">${sel===i?t("here"):"+ "+lbl}</button>`;
       }
       if(i<sorted.length)h+=cardHTML(sorted[i],"",true);
     }
@@ -1171,16 +1410,16 @@ function renderGame(){
   if(res){
     if(turn){
       const lines=[];
-      if(R.bought) lines.push(`<div class="result good">${esc(T.name)} hat die Karte für 3 Tokens gekauft.</div>`);
-      else lines.push(`<div class="result ${R.ok?"good":"wrong"}">${esc(T.name)}: ${R.ok?"richtig – Karte bleibt":"falsch – Karte ist weg"}</div>`);
-      if(R.stolen!=null) lines.push(`<div class="result good" style="${teamVars(R.stolen)}">HITSTER! ${esc(S.teams[R.stolen].name)} klaut die Karte.</div>`);
-      (R.lost||[]).forEach(t=>lines.push(`<div class="result wrong">${esc(S.teams[t].name)} verliert den HITSTER-Token.</div>`));
+      if(R.bought) lines.push(`<div class="result good">${esc(t("bought",{t:T.name}))}</div>`);
+      else lines.push(`<div class="result ${R.ok?"good":"wrong"}">${esc(T.name)}: ${R.ok?t("okKeep"):t("wrongGone")}</div>`);
+      if(R.stolen!=null) lines.push(`<div class="result good" style="${teamVars(R.stolen)}">${esc(t("steal",{t:S.teams[R.stolen].name}))}</div>`);
+      (R.lost||[]).forEach(t=>lines.push(`<div class="result wrong">${esc(window.t("lostTok",{t:S.teams[t].name}))}</div>`));
       if(tok&&!R.bought) lines.push(R.earned
-        ?`<div class="hint">+1 Token für ${esc(T.name)} vergeben.</div>`
-        :`<button class="small ghost" id="earn" ${T.tok>=MAXTOK?"disabled":""}>✓ Titel + Interpret richtig genannt (+1 Token)${T.tok>=MAXTOK?" – Maximum erreicht":""}</button>`);
+        ?`<div class="hint">${esc(t("earned",{t:T.name}))}</div>`
+        :`<button class="small ghost" id="earn" ${T.tok>=MAXTOK?"disabled":""}>${t("earnBtn")}${T.tok>=MAXTOK?t("maxed"):""}</button>`);
       resultHTML=`<div class="rlines">${lines.join("")}</div>`;
     } else {
-      resultHTML=`<div class="rlines">${S.teams.map((t,i)=>`<div class="result ${S.ok[i]?"good":"wrong"}">${esc(t.name)}: ${S.ok[i]?"richtig":"falsch"}</div>`).join("")}</div>`;
+      resultHTML=`<div class="rlines">${S.teams.map((t,i)=>`<div class="result ${S.ok[i]?"good":"wrong"}">${esc(t.name)}: ${S.ok[i]?window.t("right"):window.t("wrong")}</div>`).join("")}</div>`;
     }
   }
 
@@ -1188,22 +1427,22 @@ function renderGame(){
   let footRow="";
   if(!res){
     if(turn&&hit&&S.chPick!=null){
-      footRow=`<div class="frow" style="${teamVars(S.chPick)}"><span class="flabel" style="color:var(--accent)">${esc(S.teams[S.chPick].name)}: Lücke im Zeitstrahl antippen</span><button class="small ghost" id="chcancel">Abbrechen</button></div>`;
+      footRow=`<div class="frow" style="${teamVars(S.chPick)}"><span class="flabel" style="color:var(--accent)">${esc(t("tapGap",{t:S.teams[S.chPick].name}))}</span><button class="small ghost" id="chcancel">${t("cancel")}</button></div>`;
     } else {
       let h="";
       if(turn&&hit) h+=`<div class="frow"><span class="flabel">HITSTER!</span>${others.map(i=>{const t=S.teams[i],has=S.ch&&S.ch[i]!=null;
-        return `<button class="small ghost hbtn" data-chteam="${i}" style="${teamVars(i)}" ${(!ready||has||t.tok<1)?"disabled":""} aria-label="HITSTER für ${esc(t.name)}">${esc(t.name)}${has?" ✓":""}</button>`}).join("")}</div>`;
-      h+=`<div class="frow">${turn&&tok?`<span class="flabel">Joker</span>
-          <button class="small ghost" id="skip" ${T.tok<1?"disabled":""}>⏭ Überspringen · 1</button>
-          <button class="small ghost" id="buy" ${T.tok<3?"disabled":""}>Kaufen · 3</button>`
-        :`<button class="small ghost" id="skip">Anderer Song</button>`}
+        return `<button class="small ghost hbtn" data-chteam="${i}" style="${teamVars(i)}" ${(!ready||has||t.tok<1)?"disabled":""} aria-label="${esc(window.t("hitFor",{t:t.name}))}">${esc(t.name)}${has?" ✓":""}</button>`}).join("")}</div>`;
+      h+=`<div class="frow">${turn&&tok?`<span class="flabel">${t("joker")}</span>
+          <button class="small ghost" id="skip" ${T.tok<1?"disabled":""}>${t("skipTok")}</button>
+          <button class="small ghost" id="buy" ${T.tok<3?"disabled":""}>${t("buy")}</button>`
+        :`<button class="small ghost" id="skip">${t("otherSong")}</button>`}
           <a class="small ghost btn svc" id="svcbtn" hidden href="${esc(ytLink(S.current))}" target="_blank" rel="noopener">${esc(svcName())}</a></div>`;
       footRow=h;
     }
   }
   const mainBtn=!res
-    ?`<button id="reveal" ${ready&&S.chPick==null?"":"disabled"}>${ready?"Auflösen":turn?esc(T.name)+": Lücke wählen":"Beide Teams wählen eine Lücke"}</button>`
-    :`<button id="next">${turn?"Weiter: "+esc(NX.name)+" ist dran":"Nächster Song"}</button>`;
+    ?`<button id="reveal" ${ready&&S.chPick==null?"":"disabled"}>${ready?t("reveal"):turn?esc(t("chooseGap",{t:T.name})):t("bothChoose")}</button>`
+    :`<button id="next">${turn?esc(t("nextTeam",{t:NX.name})):t("nextSong")}</button>`;
 
   const prevSc=document.querySelector(".gscroll"), keepTop=prevSc&&window._gkey===(S.round+"|"+A+"|"+S.view)?prevSc.scrollTop:0;
   window._gkey=S.round+"|"+A+"|"+S.view;
@@ -1212,21 +1451,22 @@ function renderGame(){
   <div class="gscreen">
    <header class="ghead"><div class="gin">
     <div class="hline">
-      <span class="label">${S.tiebreak?"Stechen · ":""}Runde ${S.round}${turn?" · "+esc(T.name)+" ist dran":""}</span>
-      <span class="hint">${S.deck.length} Songs</span>
-      <button class="ghost tiny" id="quit">Menü</button>
+      <span class="label">${S.tiebreak?t("tiebreak"):""}${t("round",{n:S.round})}${turn?" · "+esc(t("turnOf",{t:T.name})):""}</span>
+      <span class="hint">${t("songsN",{n:S.deck.length})}</span>
+      <button class="ghost tiny" id="grules" aria-label="${t("rulesBtn")}" title="${t("rulesBtn")}">?</button>
+      <button class="ghost tiny" id="quit">${t("menu")}</button>
     </div>
-    <div class="mscore" style="--n:${N}">${S.teams.map((t,i)=>`<${turn?"button":"div"} class="mteam ${turn?(i===A?"active":""):(!res&&S.slots[i]==null?"active":"")} ${turn&&S.view===i&&i!==A?"viewing":""}" style="${teamVars(i)}" ${turn?`data-view="${i}" aria-pressed="${S.view===i}" aria-label="Zeitstrahl von ${esc(t.name)} zeigen"`:""}>
+    <div class="mscore" style="--n:${N}">${S.teams.map((t,i)=>`<${turn?"button":"div"} class="mteam ${turn?(i===A?"active":""):(!res&&S.slots[i]==null?"active":"")} ${turn&&S.view===i&&i!==A?"viewing":""}" style="${teamVars(i)}" ${turn?`data-view="${i}" aria-pressed="${S.view===i}" aria-label="${esc(window.t("showTl",{t:t.name}))}"`:""}>
        <span class="mname">${esc(t.name)}${turn&&i===A?" ●":""}</span>
        <span class="mcount">${t.cards.length}<small> / ${S.target}</small></span>
        ${tok?tokHTML(t.tok):""}</${turn?"button":"div"}>`).join("")}</div>
-    ${turn&&S.view!==A?`<div class="hint" style="margin:0">Ansicht: Zeitstrahl von ${esc(S.teams[S.view].name)} · <button class="linkbtn" data-view="${A}">zurück zu ${esc(T.name)}</button></div>`:""}
+    ${turn&&S.view!==A?`<div class="hint" style="margin:0">${esc(t("viewOf",{t:S.teams[S.view].name}))} · <button class="linkbtn" data-view="${A}">${esc(t("backTo",{t:T.name}))}</button></div>`:""}
     ${!res?`
     <div class="prow">
       <div class="disc sm" id="disc" aria-hidden="true" style="${teamVars(turn?A:0)}">?</div>
       <div class="pcol">
-        <div class="pbtns"><button id="play" disabled>▶ Abspielen</button><button class="ghost" id="restart" disabled aria-label="Von vorn abspielen">↺</button></div>
-        <div class="hint pstat" id="pstatus" role="status">Vorschau wird geladen …</div>
+        <div class="pbtns"><button id="play" disabled>${t("play")}</button><button class="ghost" id="restart" disabled aria-label="${t("restart")}">↺</button></div>
+        <div class="hint pstat" id="pstatus" role="status">${t("loading")}</div>
       </div>
     </div>`
     :`<div class="rrow" style="${teamVars(turn?A:0)}">${cardHTML(S.current,"",true)}${resultHTML}</div>`}
@@ -1235,7 +1475,7 @@ function renderGame(){
    <main class="gscroll"><div class="gin">
     ${turn?`
     <section class="${S.view===A?"turnbox":"viewbox"} tlz" style="${teamVars(S.view)}">
-      <div class="turnhead">${S.view===A?esc(T.name)+" · ist dran":esc(S.teams[S.view].name)+" · nur Ansicht"}</div>
+      <div class="turnhead">${S.view===A?esc(t("isTurn",{t:T.name})):esc(t("viewOnly",{t:S.teams[S.view].name}))}</div>
       <div class="timeline">${timelineHTML(S.view)}</div>
     </section>`
     :`<div class="duo">${S.teams.map((t,i)=>`<section style="${teamVars(i)}">
@@ -1304,25 +1544,26 @@ function renderGame(){
     commit();0;
   };
   q("quit").onclick=()=>{audio.pause();renderSetup()};
+  q("grules").onclick=showRules;
   setupPlayer();
 }
 
 function endByDeck(){
   const c=S.teams.map(t=>t.cards.length), mx=Math.max(...c), lead=c.filter(v=>v===mx).length;
-  S.winner=lead>1?-1:c.indexOf(mx);save(KEY_GAME,S);renderWin("Der Stapel ist leer.");
+  S.winner=lead>1?-1:c.indexOf(mx);save(KEY_GAME,S);renderWin(t("deckEmpty"));
 }
 
 function renderWin(note=""){
   const w=S.winner;
   app.innerHTML=`
   <section class="panel win" style="${w>=0?teamVars(w):""}">
-    <span class="label">${note||"Spielende"}</span>
-    <div class="big" style="color:var(--accent,var(--ink))">${w<0?"Unentschieden":esc(S.teams[w].name)+" gewinnt!"}</div>
+    <span class="label">${note||t("gameEnd")}</span>
+    <div class="big" style="color:var(--accent,var(--ink))">${w<0?t("draw"):esc(t("wins",{t:S.teams[w].name}))}</div>
     <div style="font-family:var(--f-mono);font-size:1.3rem;font-weight:700">${S.teams.map(t=>t.cards.length).join(" : ")}</div>
   </section>
   ${S.teams.map((t,i)=>`<section style="${teamVars(i)};display:flex;flex-direction:column;gap:8px"><h2 style="color:var(--accent)">${esc(t.name)}</h2>
     ${sortedOf(t).map(c=>cardHTML(c)).join("")}</section>`).join("")}
-  <button id="again" style="padding:16px">Neues Spiel</button>`;
+  <button id="again" style="padding:16px">${t("newGame")}</button>`;
   document.getElementById("again").onclick=()=>{S.teams.forEach((t,i)=>setup.names[i]=t.name);S=null;save(KEY_GAME,null);renderSetup()};
 }
 
