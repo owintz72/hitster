@@ -8,8 +8,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#c2255c">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hit-Zeitstrahl">
-<title>Hit-Zeitstrahl</title>
+<meta name="apple-mobile-web-app-title" content="Hit it!">
+<title>Hit it!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -233,7 +233,7 @@ button.mteam{cursor:pointer}
 <div class="wrap" id="app"></div>
 
 <script>
-const APP_VERSION="p1.16";
+const APP_VERSION="p1.17";
 const BUILTIN = [
 ["Ein Schiff wird kommen","Lale Andersen",1960],["Da sprach der alte Häuptling der Indianer","Gus Backus",1960],
 ["Stand by Me","Ben E. King",1961],["Twist and Shout","The Beatles",1963],["I Want to Hold Your Hand","The Beatles",1963],
@@ -1041,7 +1041,7 @@ const packInfo=k=>(PACK_TXT[k]&&PACK_TXT[k][LANG]||[0,PACKS[k].info])[1];
 
 const RULES={
 de:`<h2>Spielregeln</h2>
-<p class="muted">Angelehnt an die offiziellen HITSTER-Regeln, angepasst an diese App. Hit-Zeitstrahl ist ein privates Nachbau-Spiel und kein offizielles HITSTER-Produkt.</p>
+<p class="muted">Angelehnt an die offiziellen HITSTER-Regeln, angepasst an diese App. Hit it! ist ein privates Nachbau-Spiel und kein offizielles HITSTER-Produkt.</p>
 <h3>Ziel</h3><p>Als erstes Team die eingestellte Zahl an Karten (Standard 10) richtig im eigenen Zeitstrahl liegen haben.</p>
 <h3>Vorbereitung</h3><p>Teams, Spielmodus, Karten zum Sieg und Songpakete wählen. Jedes Team bekommt eine offene Startkarte.</p>
 <h3>Ablauf eines Zuges</h3><ol>
@@ -1064,7 +1064,7 @@ de:`<h2>Spielregeln</h2>
 <li><b>Expert:</b> Zusätzlich muss das genaue Jahr stimmen. Start mit 3 Tokens, keine neuen.</li>
 <li><b>Kooperativ:</b> Alle spielen als ein Team an einem gemeinsamen Zeitstrahl.</li></ul>`,
 fr:`<h2>Règles du jeu</h2>
-<p class="muted">Inspirées des règles officielles de HITSTER et adaptées à cette application. Hit-Zeitstrahl est un jeu privé, pas un produit officiel HITSTER.</p>
+<p class="muted">Inspirées des règles officielles de HITSTER et adaptées à cette application. Hit it! est un jeu privé, pas un produit officiel HITSTER.</p>
 <h3>But du jeu</h3><p>Être la première équipe à avoir le nombre de cartes visé (10 par défaut) correctement placées sur sa frise.</p>
 <h3>Préparation</h3><p>Choisissez les équipes, le mode de jeu, le nombre de cartes pour gagner et les playlists. Chaque équipe reçoit une carte de départ visible.</p>
 <h3>Déroulement d'un tour</h3><ol>
@@ -1087,7 +1087,7 @@ fr:`<h2>Règles du jeu</h2>
 <li><b>Expert :</b> il faut en plus l'année exacte. 3 jetons au départ, pas de nouveaux jetons.</li>
 <li><b>Coopératif :</b> tout le monde joue ensemble sur une seule frise.</li></ul>`,
 pl:`<h2>Zasady gry</h2>
-<p class="muted">Na podstawie oficjalnych zasad HITSTER, dostosowane do tej aplikacji. Hit-Zeitstrahl to prywatna gra, a nie oficjalny produkt HITSTER.</p>
+<p class="muted">Na podstawie oficjalnych zasad HITSTER, dostosowane do tej aplikacji. Hit it! to prywatna gra, a nie oficjalny produkt HITSTER.</p>
 <h3>Cel gry</h3><p>Jako pierwsza drużyna mieć na swojej osi czasu poprawnie ułożoną wymaganą liczbę kart (domyślnie 10).</p>
 <h3>Przygotowanie</h3><p>Wybierzcie drużyny, tryb gry, liczbę kart do wygranej i playlisty. Każda drużyna dostaje odkrytą kartę startową.</p>
 <h3>Przebieg tury</h3><ol>
@@ -1131,7 +1131,7 @@ function renderSetup(msg=""){
       <span class="label">${t("sub",{v:APP_VERSION})}</span>
       <div class="lsw" role="group" aria-label="${t("lang")}">${[["de","DE"],["fr","FR"],["pl","PL"]].map(([k,l])=>`<button class="${LANG===k?"on":""}" data-lang="${k}" aria-pressed="${LANG===k}">${l}</button>`).join("")}</div>
     </div>
-    <h1>Hit-Zeitstrahl</h1>
+    <h1>Hit it!</h1>
     <p class="muted" style="margin:0">${t("intro")}</p>
     <button class="small ghost" id="rulesbtn" style="align-self:flex-start">📖 ${t("rulesBtn")}</button>
   </header>

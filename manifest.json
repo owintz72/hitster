@@ -1,8 +1,8 @@
 {
   "id": "/hitster/",
-  "name": "Hit-Zeitstrahl",
-  "short_name": "Hit-Zeitstrahl",
-  "description": "Musik-Quiz für zwei Teams: Songs im Zeitstrahl einordnen.",
+  "name": "Hit it!",
+  "short_name": "Hit it!",
+  "description": "Musik-Quiz: Songs im Zeitstrahl einordnen.",
   "start_url": "/hitster/",
   "scope": "/hitster/",
   "display": "standalone",
